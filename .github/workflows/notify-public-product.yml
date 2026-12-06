@@ -2,7 +2,7 @@ name: Notify company homepage
 on:
   # Match this name to the product's actual production deployment workflow.
   workflow_run:
-    workflows: ["Product deployment (configure when available)"]
+    workflows: ["Publish Oscilloscope signal lab"]
     types: [completed]
     branches: [main]
   release:

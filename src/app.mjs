@@ -1,0 +1,61 @@
+import {capture, csv} from './signal.mjs';
+const $ = id => document.getElementById(id);
+const canvas = $('scope'), context = canvas.getContext('2d');
+let record = null, activeCursor = 'a', cursors = {a:null,b:null}, running = false, timer = null;
+const controls = $('controls');
+const units = (value, unit, decimals=3) => Number.isFinite(value) ? `${Number(value.toFixed(decimals)).toLocaleString('en-US', {maximumFractionDigits:decimals})} ${unit}` : 'Unavailable';
+const seconds = v => Math.abs(v) < .001 ? units(v*1e6,'µs',2) : units(v*1000,'ms',3);
+function options(){return {shape:$('shape').value,frequency:Number($('frequency').value),amplitude:Number($('amplitude').value),offset:Number($('offset').value),sampleRate:Number($('sample-rate').value),secondsPerDivision:Number($('timebase').value),trigger:$('trigger').checked,triggerLevel:Number($('trigger-level').value)};}
+function cursorReadout(){
+ if (!record || cursors.a===null || cursors.b===null) { $('cursor-values').textContent='Place both cursors to compare samples.';return; }
+ const a=Math.min(cursors.a,record.samples.length-1),b=Math.min(cursors.b,record.samples.length-1),dt=(b-a)/record.sampleRate,dv=record.samples[b]-record.samples[a];
+ $('cursor-values').textContent=`A ${seconds(a/record.sampleRate)} · ${units(record.samples[a],'V')} | B ${seconds(b/record.sampleRate)} · ${units(record.samples[b],'V')} | Δt ${seconds(dt)} · ΔV ${units(dv,'V')}`;
+}
+function draw(){
+ const rect=canvas.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
+ const width=Math.max(1,rect.width),height=Math.max(1,rect.height);
+ canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);context.setTransform(dpr,0,0,dpr,0,0);
+ context.fillStyle='#040d14';context.fillRect(0,0,width,height);
+ context.lineWidth=1;
+ for(let x=0;x<=10;x++){context.strokeStyle=x===5?'#365463':'#17303d';context.beginPath();context.moveTo(x*width/10,0);context.lineTo(x*width/10,height);context.stroke();}
+ for(let y=0;y<=8;y++){context.strokeStyle=y===4?'#365463':'#17303d';context.beginPath();context.moveTo(0,y*height/8);context.lineTo(width,y*height/8);context.stroke();}
+ if(!record){context.fillStyle='#a9bfce';context.font='13px system-ui';context.fillText('Choose valid acquisition settings to capture a signal.',18,height/2);return;}
+ const scale=Number($('volts-div').value),px=i=>(i/record.sampleRate)/record.requestedDuration*width,py=v=>height/2-v/(scale*8)*height;
+ context.save();context.beginPath();context.rect(0,0,width,height);context.clip();context.strokeStyle='#36edf0';context.lineWidth=1.6;context.shadowBlur=6;context.shadowColor='#36edf075';context.beginPath();
+ record.samples.forEach((v,i)=>{if(i===0)context.moveTo(px(i),py(v));else context.lineTo(px(i),py(v));});context.stroke();context.shadowBlur=0;
+ if($('sample-dots').checked&&record.samples.length<=800){context.fillStyle='#a9ffff';record.samples.forEach((v,i)=>{context.beginPath();context.arc(px(i),py(v),2,0,Math.PI*2);context.fill();});}
+ for(const name of ['a','b']) if(cursors[name]!==null){const i=Math.min(cursors[name],record.samples.length-1),x=px(i);context.strokeStyle=name==='a'?'#f4cf67':'#c6a9ff';context.setLineDash([5,4]);context.beginPath();context.moveTo(x,0);context.lineTo(x,height);context.stroke();context.setLineDash([]);context.fillStyle=context.strokeStyle;context.font='bold 12px monospace';context.fillText(name.toUpperCase(),Math.min(width-14,x+5),20);context.beginPath();context.arc(x,py(record.samples[i]),4,0,Math.PI*2);context.fill();}
+ context.restore();
+ context.fillStyle='#6d9bb2';context.font='10px monospace';context.fillText(`SYNTHETIC · ${record.samples.length} SAMPLES · ${record.sampleRate} S/s`,12,height-12);context.fillText(`${Number($('volts-div').value)} V/div · ${seconds(record.requestedDuration/10)}/div`,12,14);
+}
+function clearCapture(message){record=null;cursors={a:null,b:null};$('error').hidden=false;$('error').textContent=message;for(const id of ['vpp','rms','mean','measured-frequency'])$(id).textContent='—';$('warning').textContent='No valid capture. Adjust the settings shown in the acquisition panel.';$('warning').className='notice';$('sample-count').textContent='No capture';$('trigger-status').textContent='No capture';$('export-csv').disabled=true;$('export-image').disabled=true;cursorReadout();draw();}
+function acquire(){
+ try{
+  const settings=options();record=capture(settings,running?(performance.now()/1000*settings.frequency)%1:0);
+  $('error').hidden=true;$('export-csv').disabled=false;$('export-image').disabled=false;
+  const m=record.measurements;$('vpp').textContent=units(m.peakToPeak,'V');$('rms').textContent=units(m.rms,'V');$('mean').textContent=units(m.mean,'V');$('measured-frequency').textContent=m.estimatedFrequency===null?'Unavailable':units(m.estimatedFrequency,'Hz',2);
+  $('axis-volts').textContent=units(Number($('volts-div').value),'V / div',1);$('axis-time').textContent=`${seconds(settings.secondsPerDivision)} / div`;$('sample-count').textContent=`${record.samples.length.toLocaleString('en-US')} samples · ${units(settings.sampleRate,'S/s',0)}`;
+  $('trigger-status').textContent=settings.trigger?(record.triggered?'Rising edge captured':'Waiting: no rising edge found in bounded search'):'Trigger off · free-running record';
+  const clipped=Math.max(Math.abs(m.min),Math.abs(m.max))>Number($('volts-div').value)*4;
+  const message=record.undersampled?`Under-sampled: source ${units(settings.frequency,'Hz',0)} is at or above Nyquist (${units(settings.sampleRate/2,'Hz',0)}). The fundamental folds to ${units(record.alias,'Hz',2)}; the displayed samples cannot identify the original source frequency.`:settings.shape==='sine'?`Source ${units(settings.frequency,'Hz',0)} · Nyquist ${units(settings.sampleRate/2,'Hz',0)}. Measurements use this finite sampled window.`:'Ideal waveform with higher harmonics. Sampling above twice the fundamental alone does not preserve sharp edges.';
+  $('warning').textContent=message+(clipped?' Trace is clipped by the vertical display scale; exported samples remain unchanged.':'');$('warning').className=record.undersampled||clipped?'notice alias':'notice';
+  cursorReadout();draw();
+ }catch(error){if(running)stop();clearCapture(error.message);}
+}
+function stop(){running=false;clearInterval(timer);timer=null;$('run').textContent='▶ Run';$('capture-state').textContent='CAPTURED';}
+$('run').addEventListener('click',()=>{if(running){stop();return;}running=true;$('run').textContent='Ⅱ Pause';$('capture-state').textContent='RUNNING';acquire();if(running)timer=setInterval(acquire,200);});
+$('capture').addEventListener('click',()=>{stop();acquire();});
+controls.addEventListener('submit',e=>e.preventDefault());controls.addEventListener('input',()=>{stop();acquire();});controls.addEventListener('change',()=>{stop();acquire();});
+for(const name of ['a','b'])$('cursor-'+name).addEventListener('click',()=>{activeCursor=name;for(const n of ['a','b'])$('cursor-'+n).setAttribute('aria-pressed',String(n===name));});
+canvas.addEventListener('keydown',event=>{if(!record||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const step=event.shiftKey?10:1,current=cursors[activeCursor]??0;cursors[activeCursor]=event.key==='Home'?0:event.key==='End'?record.samples.length-1:Math.max(0,Math.min(record.samples.length-1,current+(event.key==='ArrowRight'?step:-step)));cursorReadout();draw();});
+canvas.addEventListener('click',event=>{if(!record)return;const rect=canvas.getBoundingClientRect(),fraction=Math.min(1,Math.max(0,(event.clientX-rect.left)/rect.width));cursors[activeCursor]=Math.min(record.samples.length-1,Math.round(fraction*record.requestedDuration*record.sampleRate));cursorReadout();draw();});
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('export-csv').addEventListener('click',()=>{if(record)download(new Blob([csv(record)],{type:'text/csv;charset=utf-8'}),'adigun-oscilloscope-samples.csv');});
+$('export-image').addEventListener('click',()=>{if(record)canvas.toBlob(blob=>{if(blob)download(blob,'adigun-oscilloscope-trace.png');},'image/png');});
+const presets={alias:{frequency:500,amplitude:2,offset:0,'sample-rate':800,timebase:.01,shape:'sine'},dc:{frequency:1000,amplitude:2,offset:3,'sample-rate':100000,timebase:.001,shape:'sine','volts-div':2},time:{frequency:1000,amplitude:2,offset:0,'sample-rate':100000,timebase:.001,shape:'sine','volts-div':1}};
+for(const button of document.querySelectorAll('[data-preset]'))button.addEventListener('click',()=>{stop();for(const [id,value]of Object.entries(presets[button.dataset.preset]))$(id).value=String(value);$('trigger').checked=button.dataset.preset!=='alias';cursors={a:null,b:null};acquire();$('signal-lab').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+function applyTheme(theme){document.documentElement.dataset.theme=theme;$('theme').setAttribute('aria-label',`Switch to ${theme==='dark'?'light':'dark'} theme`);}
+try{const stored=localStorage.getItem('hb-scope-theme');if(['dark','light'].includes(stored))applyTheme(stored);}catch{}
+$('theme').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(theme);try{localStorage.setItem('hb-scope-theme',theme);}catch{}});
+new ResizeObserver(draw).observe(canvas);document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop();});
+acquire();
