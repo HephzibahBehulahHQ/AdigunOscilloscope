@@ -1,6 +1,6 @@
-// Explicit public asset allowlist: no Admin source, datasets, books or credentials.
+// Explicit public asset allowlist: no private Admin source, unreviewed datasets, books or credentials.
 import {mkdir,rm,copyFile} from 'node:fs/promises';
-const files=['index.html','style.css','src/app.mjs','src/signal.mjs','CNAME','.nojekyll','.well-known/hb-product.json'];
+const files=['index.html','style.css','src/app.mjs','src/signal.mjs','CNAME','.nojekyll','.well-known/hb-product.json','resources/signal-lab-guide.md','resources/dc-plus-ac.csv','resources/aliasing-500hz-800sps.csv','resources/examples.json','assets/demo/signal-lab-walkthrough.mp4','assets/demo/signal-lab-walkthrough.jpg','assets/demo/signal-lab-walkthrough.en.vtt'];
 await rm('dist',{recursive:true,force:true});
 for(const file of files){await mkdir('dist/'+file.split('/').slice(0,-1).join('/'),{recursive:true});await copyFile(file,'dist/'+file);}
 console.log(`Built ${files.length} reviewed static assets.`);

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "examples": [
+    {
+      "id": "dc-plus-ac",
+      "file": "dc-plus-ac.csv",
+      "title": "DC plus AC",
+      "options": {
+        "shape": "sine",
+        "frequency": 1000,
+        "amplitude": 2,
+        "offset": 3,
+        "sampleRate": 100000,
+        "secondsPerDivision": 0.001,
+        "trigger": false,
+        "triggerLevel": 0
+      },
+      "sampleCount": 1000,
+      "units": {
+        "time": "seconds relative to capture start",
+        "voltage": "volts"
+      },
+      "origin": "Original synthetic capture generated with phase zero; no hardware or user data.",
+      "measurements": {
+        "min": 1,
+        "max": 5,
+        "peakToPeak": 4,
+        "mean": 3.0000000000000004,
+        "rms": 3.3166247903553994,
+        "estimatedFrequency": 1000.0000000000001
+      },
+      "foldedFundamentalHz": 1000
+    },
+    {
+      "id": "aliasing-500hz-800sps",
+      "file": "aliasing-500hz-800sps.csv",
+      "title": "A 500 Hz source sampled at 800 S/s",
+      "options": {
+        "shape": "sine",
+        "frequency": 500,
+        "amplitude": 2,
+        "offset": 0,
+        "sampleRate": 800,
+        "secondsPerDivision": 0.01,
+        "trigger": false,
+        "triggerLevel": 0
+      },
+      "sampleCount": 80,
+      "units": {
+        "time": "seconds relative to capture start",
+        "voltage": "volts"
+      },
+      "origin": "Original synthetic capture generated with phase zero; no hardware or user data.",
+      "measurements": {
+        "min": -2,
+        "max": 2,
+        "peakToPeak": 4,
+        "mean": 0,
+        "rms": 1.4142135623730951,
+        "estimatedFrequency": 300.6288343701676
+      },
+      "foldedFundamentalHz": 300
+    }
+  ]
+}
