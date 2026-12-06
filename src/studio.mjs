@@ -24,7 +24,7 @@ export function initStudio({redraw,onLeave,applyPreset}){
   const next=location.hash==='#studio';
   if(next&&!active)landingScroll=scrollY;
   if(!next&&active){onLeave();for(const panel of Object.values(panels))if(panel.open)panel.close();}
-  const changed=next!==active;active=next;document.documentElement.classList.toggle('studio-document',active);document.body.classList.toggle('in-studio',active);view.hidden=!active;landing.hidden=active;
+  const changed=next!==active;active=next;document.documentElement.classList.toggle('studio-document',active);document.body.classList.toggle('in-studio',active);view.hidden=!active;landing.hidden=active;for(const panel of Object.values(panels))panel.hidden=!active;
   entry.href=active?'#':'#studio';entry.querySelector('.studio-entry-label').textContent=active?'Landing':'Open Studio';entry.setAttribute('aria-label',active?'Return to landing page':'Open Oscilloscope Studio');skip.href=active?'#studio':'#signal-lab';
   if(active){window.scrollTo(0,0);layout();}else{social.open=true;expanded();if(changed)requestAnimationFrame(()=>window.scrollTo(0,landingScroll));}
   metrics();
