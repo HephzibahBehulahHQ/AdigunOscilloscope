@@ -2,9 +2,9 @@ name: Publish Oscilloscope signal lab
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'style.css', 'src/**', 'scripts/**', 'tests/**', 'CNAME', '.nojekyll', '.well-known/**', '.github/workflows/pages.yml']
+    paths: ['index.html', 'style.css', 'src/**', 'resources/**', 'assets/demo/**', 'scripts/**', 'tests/**', 'CNAME', '.nojekyll', '.well-known/**', '.github/workflows/pages.yml']
   pull_request:
-    paths: ['index.html', 'style.css', 'src/**', 'scripts/**', 'tests/**', 'CNAME', '.nojekyll', '.well-known/**', '.github/workflows/pages.yml']
+    paths: ['index.html', 'style.css', 'src/**', 'resources/**', 'assets/demo/**', 'scripts/**', 'tests/**', 'CNAME', '.nojekyll', '.well-known/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read

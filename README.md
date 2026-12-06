@@ -6,6 +6,12 @@ Generate sine, square, triangle and sawtooth signals; control frequency, peak am
 
 This is generated data, not a physical instrument, calibrated measurement, hardware connection or circuit solver. Non-sinusoidal signals have harmonics; the fundamental's Nyquist condition alone does not preserve their shape. Finite windows limit estimates. The interface describes bounded sample/trigger limits and never silently changes sample rate or timebase to fit the display.
 
+## Learn and share
+
+The homepage has a direct Start lab entry, an actual full-viewport product walkthrough with visible cursor actions, English captions and independent MP4/poster downloads. No stock or generated advertising imagery is used. The recorded experiment uses this synthetic lab; it does not claim physical hardware measurement.
+
+Resources include an original signal-lab guide and two generated CSV examples (DC+AC and under-sampling) with machine-readable parameters and expected measurements. These are original synthetic voltages, not customer data. No PDF corpus or unverified book was present in the original five-file scaffold, and none is bundled. Recreate the examples with `node scripts/generate-examples.mjs`.
+
 ## Run and validate
 
 No packages or account are required. Serve this directory with any static HTTP server (`python3 -m http.server 8080`), then open the local address.
