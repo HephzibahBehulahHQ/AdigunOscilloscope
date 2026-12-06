@@ -28,7 +28,7 @@ function draw(){
  context.restore();
  context.fillStyle='#6d9bb2';context.font='10px monospace';context.fillText(`SYNTHETIC · ${record.samples.length} SAMPLES · ${record.sampleRate} S/s`,12,height-12);context.fillText(`${Number($('volts-div').value)} V/div · ${seconds(record.requestedDuration/10)}/div`,12,14);
 }
-function clearCapture(message){record=null;cursors={a:null,b:null};$('error').hidden=false;$('error').textContent=message;for(const id of ['vpp','rms','mean','measured-frequency'])$(id).textContent='—';$('warning').textContent='No valid capture. Adjust the settings shown in the acquisition panel.';$('warning').className='notice';$('sample-count').textContent='No capture';$('trigger-status').textContent='No capture';$('export-csv').disabled=true;$('export-image').disabled=true;cursorReadout();draw();}
+function clearCapture(message){$('capture-state').textContent='NO CAPTURE';record=null;cursors={a:null,b:null};$('error').hidden=false;$('error').textContent=message;for(const id of ['vpp','rms','mean','measured-frequency'])$(id).textContent='—';$('warning').textContent='No valid capture. Adjust the settings shown in the acquisition panel.';$('warning').className='notice';$('sample-count').textContent='No capture';$('trigger-status').textContent='No capture';$('export-csv').disabled=true;$('export-image').disabled=true;cursorReadout();draw();}
 function acquire(){
  try{
   const settings=options();record=capture(settings,running?(performance.now()/1000*settings.frequency)%1:0);
