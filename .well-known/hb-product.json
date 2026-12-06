@@ -1,8 +1,8 @@
 {
   "version": 1,
   "name": "AdigunOscilloscope",
-  "description": "Product development is in progress.",
+  "description": "A browser-based synthetic signal lab with sampling, timebase, triggering, RMS measurements, aliasing experiments and CSV exports.",
   "division": "Elektroniker",
-  "status": "unlisted",
+  "status": "published",
   "url": "https://adigunoscilloscope.hephzibahbehulah.com/"
 }
