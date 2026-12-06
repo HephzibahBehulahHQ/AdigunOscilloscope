@@ -1,5 +1,5 @@
-import {capture, csv} from './signal.mjs';
-import {enterStudio,initStudio} from './studio.mjs';
+import {capture, csv} from './signal.mjs?v=74673e01e5daec6f';
+import {enterStudio,initStudio} from './studio.mjs?v=10457ba9b41748a5';
 const $ = id => document.getElementById(id);
 const canvas = $('scope'), context = canvas.getContext('2d');
 let record = null, activeCursor = 'a', cursors = {a:null,b:null}, running = false, timer = null;
