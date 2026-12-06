@@ -26,3 +26,7 @@ The build copies only an explicit public asset allowlist into `dist`. It exclude
 ## Publication
 
 `Publish Oscilloscope signal lab` is the sole product publisher and targets the existing GitHub Pages site/custom domain in `CNAME`. The repository's Pages source must already be GitHub Actions. This workflow does not enable Pages, change DNS/custom domains, configure billing or create Cloudflare resources. Product metadata stays unlisted until a functioning release is verified; publication status is separate from build success.
+
+## Studio workspace
+
+Open `/#studio` for the fixed viewport instrument. Desktop acquisition and measurement panels stay beside the trace; smaller screens open Controls, Measure and Tools as internally scrolling dialogs. The landing page keeps its normal reading flow. Browser Back/Forward restores the route without duplicating the instrument. All sources remain synthetic.

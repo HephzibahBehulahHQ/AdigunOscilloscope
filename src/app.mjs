@@ -1,4 +1,5 @@
 import {capture, csv} from './signal.mjs';
+import {enterStudio,initStudio} from './studio.mjs';
 const $ = id => document.getElementById(id);
 const canvas = $('scope'), context = canvas.getContext('2d');
 let record = null, activeCursor = 'a', cursors = {a:null,b:null}, running = false, timer = null;
@@ -7,9 +8,9 @@ const units = (value, unit, decimals=3) => Number.isFinite(value) ? `${Number(va
 const seconds = v => Math.abs(v) < .001 ? units(v*1e6,'µs',2) : units(v*1000,'ms',3);
 function options(){return {shape:$('shape').value,frequency:Number($('frequency').value),amplitude:Number($('amplitude').value),offset:Number($('offset').value),sampleRate:Number($('sample-rate').value),secondsPerDivision:Number($('timebase').value),trigger:$('trigger').checked,triggerLevel:Number($('trigger-level').value)};}
 function cursorReadout(){
- if (!record || cursors.a===null || cursors.b===null) { $('cursor-values').textContent='Place both cursors to compare samples.';return; }
+ if (!record || cursors.a===null || cursors.b===null) { $('cursor-values').textContent='Place both cursors to compare samples.';$('studio-cursor-summary').textContent='Choose two samples in Tools to compare.';return; }
  const a=Math.min(cursors.a,record.samples.length-1),b=Math.min(cursors.b,record.samples.length-1),dt=(b-a)/record.sampleRate,dv=record.samples[b]-record.samples[a];
- $('cursor-values').textContent=`A ${seconds(a/record.sampleRate)} · ${units(record.samples[a],'V')} | B ${seconds(b/record.sampleRate)} · ${units(record.samples[b],'V')} | Δt ${seconds(dt)} · ΔV ${units(dv,'V')}`;
+ $('cursor-values').textContent=`A ${seconds(a/record.sampleRate)} · ${units(record.samples[a],'V')} | B ${seconds(b/record.sampleRate)} · ${units(record.samples[b],'V')} | Δt ${seconds(dt)} · ΔV ${units(dv,'V')}`;$('studio-cursor-summary').textContent=`Δt ${seconds(dt)} · ΔV ${units(dv,'V')}`;
 }
 function draw(){
  const rect=canvas.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
@@ -53,9 +54,11 @@ function download(blob,name){const url=URL.createObjectURL(blob),a=document.crea
 $('export-csv').addEventListener('click',()=>{if(record)download(new Blob([csv(record)],{type:'text/csv;charset=utf-8'}),'adigun-oscilloscope-samples.csv');});
 $('export-image').addEventListener('click',()=>{if(record)canvas.toBlob(blob=>{if(blob)download(blob,'adigun-oscilloscope-trace.png');},'image/png');});
 const presets={alias:{frequency:500,amplitude:2,offset:0,'sample-rate':800,timebase:.01,shape:'sine'},dc:{frequency:1000,amplitude:2,offset:3,'sample-rate':100000,timebase:.001,shape:'sine','volts-div':2},time:{frequency:1000,amplitude:2,offset:0,'sample-rate':100000,timebase:.001,shape:'sine','volts-div':1}};
-for(const button of document.querySelectorAll('[data-preset], [data-example-preset]'))button.addEventListener('click',()=>{stop();const preset=button.dataset.preset||button.dataset.examplePreset;for(const [id,value]of Object.entries(presets[preset]))$(id).value=String(value);$('trigger').checked=preset!=='alias';cursors={a:null,b:null};acquire();$('lab-workspace').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+function applyPreset(preset){if(!Object.hasOwn(presets,preset))return;stop();for(const [id,value]of Object.entries(presets[preset]))$(id).value=String(value);$('trigger').checked=preset!=='alias';cursors={a:null,b:null};acquire();$('studio-preset').value=preset;enterStudio();}
+for(const button of document.querySelectorAll('[data-preset], [data-example-preset]'))button.addEventListener('click',()=>applyPreset(button.dataset.preset||button.dataset.examplePreset));
 function applyTheme(theme){document.documentElement.dataset.theme=theme;$('theme').setAttribute('aria-label',`Switch to ${theme==='dark'?'light':'dark'} theme`);}
 try{const stored=localStorage.getItem('hb-scope-theme');if(['dark','light'].includes(stored))applyTheme(stored);}catch{}
 $('theme').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(theme);try{localStorage.setItem('hb-scope-theme',theme);}catch{}});
 new ResizeObserver(draw).observe(canvas);document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop();});
 acquire();
+initStudio({redraw:draw,onLeave:stop,applyPreset});
