@@ -1,0 +1,5 @@
+project_id = "adigunoscilloscope"
+
+[functions.adigunoscilloscope-accounts]
+verify_jwt = false
+entrypoint = "./functions/adigunoscilloscope-accounts/index.ts"
