@@ -74,7 +74,7 @@ async function guestTrial(body, request, env) {
     if (!validLease(lease) || lease.expiresAt !== trial.expiresAt)
       return reply(503, { error: "account-unavailable" });
     return reply(200, { step: "guest", startedAt: lease.startedAt, expiresAt: lease.expiresAt,
-      serverNow: lease.serverNow, remainingMs: Math.max(0, lease.expiresAt - lease.serverNow), trialAvailable: false });
+      leaseId: trial.installationKey, serverNow: lease.serverNow, remainingMs: Math.max(0, lease.expiresAt - lease.serverNow), trialAvailable: false });
   }
   if (saved || body.allowStart !== true)
     return reply(200, { step: "guest", serverNow: now, remainingMs: 0, trialAvailable: !saved });
@@ -84,7 +84,7 @@ async function guestTrial(body, request, env) {
   const lease = await env.GUEST_TRIALS.claim(installationKey);
   if (!validLease(lease)) return reply(503, { error: "account-unavailable" });
   const value = await seal(env, {kind: "guest", installationKey, expiresAt: lease.expiresAt});
-  return reply(200, {step: "guest", startedAt: lease.startedAt, expiresAt: lease.expiresAt, serverNow: lease.serverNow,
+  return reply(200, {step: "guest", leaseId: installationKey, startedAt: lease.startedAt, expiresAt: lease.expiresAt, serverNow: lease.serverNow,
     remainingMs: Math.max(0, lease.expiresAt - lease.serverNow), trialAvailable: false}, cookie(value, guestCookieAge, guestCookieName));
 }
 function validLease(value) {
@@ -218,11 +218,10 @@ async function verify(body, request, env, origin) {
     );
   if (registration) return reply(200, { step: "registered" }, cleared);
   if (recovery) return reply(200, { step: "password-reset" }, cleared);
-  const sessionValue = await seal(env, {
-    kind: "session",
-    expiresAt: Date.now() + sessionAge * 1000,
-  });
-  return reply(200, { step: "signed-in", remainingMs: sessionAge * 1000 }, [
+  const serverNow = Date.now();
+  const expiresAt = serverNow + sessionAge * 1000;
+  const sessionValue = await seal(env, {kind: "session", expiresAt});
+  return reply(200, {step: "signed-in", expiresAt, serverNow, remainingMs: sessionAge * 1000}, [
     cleared,
     cookie(sessionValue, sessionAge, sessionCookieName),
   ]);
