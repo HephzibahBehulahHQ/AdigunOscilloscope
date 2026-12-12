@@ -29,4 +29,4 @@ The build copies only an explicit public asset allowlist into `dist`. It exclude
 
 ## Studio workspace
 
-Open `/#studio` for the fixed viewport instrument. Desktop acquisition and measurement panels stay beside the trace; smaller screens open Controls, Measure and Tools as internally scrolling dialogs. The landing page keeps its normal reading flow. Browser Back/Forward restores the route without duplicating the instrument. All sources remain synthetic.
+Open `/#studio` for the fixed viewport instrument. Desktop acquisition and measurement panels stay beside the trace; smaller screens open Controls, Measure and Tools as internally scrolling dialogs. The fixed landing uses separate Explore, Film, Resources and How it works views. The original sampling, energy and timebase lessons use keyboard-accessible tabs; their actions open the existing instrument with the actual experiment settings. Resources and longer reference material scroll inside their selected view, while the shared header and footer remain reachable. Browser Back/Forward restores the route without duplicating the instrument. All sources remain synthetic.

@@ -83,3 +83,90 @@ dialog.studio-panel:not([open]){display:none!important}
 .studio-panel:not([open]){display:none!important}
 body:not(.in-studio) .studio-panel{display:none!important}
 .identity-mark{max-width:100%}
+
+/* Public learning views occupy the viewport; the native Studio remains unchanged. */
+.contact-icon{display:none}
+html:not(.studio-document){height:100dvh;overflow:hidden;scroll-behavior:auto}
+body:not(.in-studio){height:100dvh;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+body:not(.in-studio)>header{position:relative;min-height:62px;padding:8px 20px;gap:15px}
+body:not(.in-studio) .landing-view{width:100%;max-width:1640px;min-height:0;min-width:0;margin:0 auto;padding:10px 24px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;overflow:hidden}
+.landing-menu{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:7px;min-width:0}
+.landing-menu a{min-height:36px;padding:7px 14px;border:1px solid transparent;border-radius:7px;font-size:12px;white-space:nowrap}
+.landing-menu a[aria-current]{background:var(--panel2);border-color:var(--cyan);color:var(--cyan)}
+.landing-explore{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;min-height:0;align-items:center;overflow:hidden}
+body:not(.in-studio) .intro{display:block;min-width:0;min-height:0;margin:0}
+body:not(.in-studio) .intro h1{font-size:clamp(25px,3vw,44px)}
+body:not(.in-studio) .intro>div>p:not(.eyebrow){font-size:13px;max-width:600px;color:var(--muted);margin:8px 0}
+body:not(.in-studio) .intro-actions{margin-top:12px;gap:7px}
+body:not(.in-studio) .intro-actions a{font-size:11px;padding:8px 10px;min-height:36px}
+body:not(.in-studio) .simulation{display:none}
+.landing-capture{margin:14px 0 0;max-height:38dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--screen)}
+.landing-capture img{width:100%;height:100%;min-height:0;object-fit:contain}
+.landing-capture figcaption{font:10px ui-monospace,monospace;color:var(--muted);padding:7px 10px}
+body:not(.in-studio) .experiments{border:0;margin:0;padding:0;min-width:0}
+body:not(.in-studio) .experiments h2{font-size:clamp(20px,2.4vw,32px);line-height:1.2;margin:8px 0 18px}
+.experiment-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.experiment-tabs button{font-size:12px;padding:8px 5px}
+.experiment-tabs button[aria-selected=true]{border-color:var(--cyan);color:var(--cyan);background:var(--glow)}
+body:not(.in-studio) .experiment-grid{display:block}
+body:not(.in-studio) .experiment-grid article{padding:22px;border-color:var(--line);background:linear-gradient(135deg,var(--panel),var(--glow));min-height:220px}
+body:not(.in-studio) .experiment-grid h3{font-size:22px;margin:12px 0}
+body:not(.in-studio) .experiment-grid p{font-size:14px;max-width:600px}
+body:not(.in-studio) [data-landing-panel]:not(.landing-explore){min-height:0;overflow:auto;overscroll-behavior:contain;margin:0;padding:12px 8px}
+body:not(.in-studio) .demo-layout video{max-height:calc(100dvh - 360px)}
+body:not(.in-studio)>footer{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:48px;padding:7px 18px;border-top:1px solid var(--line)}
+body:not(.in-studio) .footer-identity{font-size:9px;gap:8px}
+body:not(.in-studio) .footer-banner{width:60px;height:24px}
+body:not(.in-studio) .footer-brands{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;font-size:10px}
+body:not(.in-studio) .official-social-menu{flex:none;min-width:0}
+body:not(.in-studio) .official-social-menu>summary{display:block;min-height:28px;padding:5px 8px;font-size:10px;text-align:right}
+body:not(.in-studio) .official-social-menu>nav{position:static;gap:5px 9px;justify-content:flex-end;font-size:10px}
+body:not(.in-studio) .footer-note{display:none}
+@media(max-width:1100px){body:not(.in-studio) .brands .brand-label,body:not(.in-studio) .footer-brands .brand-label{display:none}body:not(.in-studio) .brands .brand-icon{font-size:18px}body:not(.in-studio) .contact-label{display:none}body:not(.in-studio) .contact-icon{display:inline}body:not(.in-studio) .official-social-menu>nav a{min-width:24px;min-height:26px;display:grid;place-items:center}body:not(.in-studio) .benefits{display:none}}
+@media(max-width:760px){body:not(.in-studio)>header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;padding:5px 10px;gap:3px 8px}body:not(.in-studio) header .brands{grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between;gap:5px}body:not(.in-studio) header .brands a{min-height:30px;flex-direction:row;padding:2px 6px}body:not(.in-studio) header>button{width:32px;min-height:32px;padding:4px}body:not(.in-studio) .studio-entry{min-height:32px;padding:6px 10px}body:not(.in-studio) .identity{font-size:9px}body:not(.in-studio) .identity-mark{width:35px;height:24px}body:not(.in-studio) .landing-view{padding:6px 10px;gap:8px}.landing-menu{gap:4px;padding-bottom:5px}.landing-menu a{padding:6px 8px;min-height:32px;font-size:11px}.landing-explore{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px;align-items:stretch}body:not(.in-studio) .intro h1{font-size:27px;margin:3px 0 6px}body:not(.in-studio) .intro h1 i,body:not(.in-studio) .intro-actions a:not(.primary){display:none}body:not(.in-studio) .intro .eyebrow{font-size:9px;margin:0}body:not(.in-studio) .intro>div>p:not(.eyebrow){font-size:12px;line-height:1.4;margin:5px 0}body:not(.in-studio) .intro-actions{margin-top:7px}.landing-capture{display:none}body:not(.in-studio) .experiments{display:flex;flex-direction:column;justify-content:center}body:not(.in-studio) .experiments .section-heading{display:none}.experiment-tabs{gap:5px;margin-bottom:8px}.experiment-tabs button{min-height:36px;padding:6px;font-size:11px}body:not(.in-studio) .experiment-grid article{padding:14px;min-height:0}body:not(.in-studio) .experiment-grid h3{font-size:18px;margin:6px 0}body:not(.in-studio) .experiment-grid p{font-size:12px;line-height:1.45;margin:8px 0}body:not(.in-studio) .experiment-grid article>span{font-size:9px}body:not(.in-studio) .experiment-grid button{min-height:36px;font-size:12px;padding:7px 11px}body:not(.in-studio)>footer{grid-template-columns:auto minmax(0,1fr);gap:3px 8px;padding:5px 10px}body:not(.in-studio) .footer-identity{font-size:8px}body:not(.in-studio) .footer-banner{width:42px;height:20px}body:not(.in-studio) .footer-brands{gap:8px;justify-content:flex-end}body:not(.in-studio) .footer-brands a{min-height:24px;font-size:14px}body:not(.in-studio) .official-social-menu{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px;align-items:center}body:not(.in-studio) .official-social-menu>summary{text-align:left;padding:3px 4px;min-height:26px;font-size:9px}body:not(.in-studio) .official-social-menu>nav{gap:3px;justify-content:space-between}body:not(.in-studio) .official-social-menu:not([open])>nav{display:none}body:not(.in-studio) .demo-layout video{max-height:45dvh}body:not(.in-studio) [data-landing-panel]:not(.landing-explore){padding:6px 2px}}
+@media(max-height:500px){body:not(.in-studio)>header{min-height:0;padding:4px 10px;gap:8px}body:not(.in-studio) .brands .brand-label{display:none}body:not(.in-studio) .brands a{min-height:26px}body:not(.in-studio) header>button,body:not(.in-studio) .studio-entry{min-height:28px;height:28px;font-size:10px}.landing-explore{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:minmax(0,1fr);gap:18px;align-items:center}body:not(.in-studio) .landing-view{padding:5px 12px;gap:5px}body:not(.in-studio) .intro h1{font-size:25px}body:not(.in-studio) .intro .eyebrow,body:not(.in-studio) .intro h1 i,body:not(.in-studio) .intro-actions a:not(.primary),body:not(.in-studio) .benefits,.landing-capture,body:not(.in-studio) .experiments .section-heading{display:none}body:not(.in-studio) .intro>div>p:not(.eyebrow){font-size:11px;line-height:1.4}body:not(.in-studio) .experiment-grid article{min-height:0;padding:10px 12px}body:not(.in-studio) .experiment-grid article>span{display:none}body:not(.in-studio) .experiment-grid h3{font-size:17px;margin:4px 0}body:not(.in-studio) .experiment-grid p{font-size:11px;line-height:1.4;margin:6px 0}body:not(.in-studio) .experiment-grid button{min-height:30px;padding:5px 10px;font-size:11px}.experiment-tabs{margin-bottom:5px}.experiment-tabs button{min-height:30px;padding:4px 6px;font-size:11px}body:not(.in-studio)>footer{padding:3px 8px;min-height:30px}body:not(.in-studio) .footer-identity>span{display:none}body:not(.in-studio) .footer-brands{gap:7px}body:not(.in-studio) .official-social-menu>summary{min-height:24px;padding:3px;font-size:9px}body:not(.in-studio) .official-social-menu>nav a{min-height:24px;font-size:9px}body:not(.in-studio) .official-social-menu>nav{gap:3px}body:not(.in-studio) .footer-brands a{min-height:24px}body:not(.in-studio) .contact-label{display:none}body:not(.in-studio) .contact-icon{display:inline}}
+body:not(.in-studio){grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){
+ body:not(.in-studio)>footer{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:2px 8px;min-width:0}
+ body:not(.in-studio) .footer-identity{grid-column:1;grid-row:1}
+ body:not(.in-studio) .footer-identity>span{display:none}
+ body:not(.in-studio) .footer-banner{width:34px;height:20px}
+ body:not(.in-studio) .footer-brands{grid-column:2;grid-row:1;order:0;justify-content:flex-end;flex-wrap:nowrap;min-width:0}
+ body:not(.in-studio) .official-social-menu{grid-column:1/-1;grid-row:2;display:block;min-width:0}
+ body:not(.in-studio) .official-social-menu>summary{text-align:right;font-size:9px;min-height:20px;padding:1px 3px}
+ body:not(.in-studio) .official-social-menu>nav{order:0;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:3px;min-width:0}
+ body:not(.in-studio) .official-social-menu>nav a{min-width:26px;min-height:26px}
+ body:not(.in-studio) .official-social-menu:not([open])>nav{display:none}
+ body:not(.in-studio) .experiment-tabs,body:not(.in-studio) .experiment-grid{flex-shrink:0}
+}
+@media(max-width:760px) and (max-height:650px){body:not(.in-studio) .intro>div>p:not(.eyebrow){display:none}}
+
+@media(max-height:500px){
+ .landing-menu{padding-bottom:3px}.landing-menu a{min-height:26px;padding:3px 8px;font-size:10px}
+ .experiment-tabs{margin-bottom:4px}.experiment-tabs button{min-height:26px;padding:3px 5px;font-size:10px}
+ body:not(.in-studio) .experiment-grid article{padding:7px 10px}
+ body:not(.in-studio) .experiment-grid h3{font-size:16px;line-height:1.3;margin:4px 0}
+ body:not(.in-studio) .experiment-grid p{font-size:11px;line-height:1.35;margin:4px 0}
+ body:not(.in-studio) .experiment-grid button{min-height:26px;padding:4px 8px;font-size:10px}
+ body:not(.in-studio) .official-social-menu>summary{min-height:16px;padding:0 3px}
+ body:not(.in-studio) .official-social-menu>nav a{min-height:24px}
+}
+@media(min-width:500px) and (max-width:760px) and (max-height:500px){
+ body:not(.in-studio)>header{display:flex;flex-wrap:nowrap;gap:12px;min-height:36px}
+ body:not(.in-studio) header .brands{width:auto;flex-basis:auto;flex:1;justify-content:center;gap:10px}
+ body:not(.in-studio) header .brands a{padding:1px 2px;min-height:26px}
+ body:not(.in-studio) header .brands .brand-icon{font-size:15px}
+}
+/* Keep the existing instrument usable on short landscape phones as well. */
+@media(max-height:500px){
+ body.in-studio>footer{grid-template-rows:auto;grid-template-columns:auto minmax(0,1fr) auto}
+ body.in-studio .footer-identity{grid-column:1;grid-row:1}
+ body.in-studio .footer-brands{grid-column:2;grid-row:1;order:0;justify-content:center;flex-wrap:nowrap}
+ body.in-studio .official-social-menu{grid-column:3;grid-row:1}
+}
+@media(min-width:500px) and (max-width:760px) and (max-height:500px){
+ body.in-studio>header{display:flex;flex-wrap:nowrap;gap:12px;min-height:36px}
+ body.in-studio header .brands{width:auto;flex-basis:auto;flex:1;display:flex;justify-content:center;gap:10px}
+ body.in-studio header .brands a{padding:1px 2px;min-height:26px}
+ body.in-studio header .brands .brand-icon{font-size:15px}
+}
