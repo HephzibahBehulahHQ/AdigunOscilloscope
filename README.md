@@ -35,3 +35,5 @@ Open `/#studio` for the fixed viewport instrument. Desktop acquisition and measu
 ## Common interface controls
 
 The preference gear provides English, German, Yorùbá (`yo`) and Nigerian Pidgin (`pcm`) for common navigation and instrument controls; specialist reference and authored data remain unchanged. The existing colour-theme button persists across landing/Studio navigation. In Studio, Search finds actual instrument controls and focuses them, opening their native panel when needed; Enter or Space operates the focused native control. Account reports the actual missing backend connection and does not simulate sign-in or a guest trial. Online account acceptance remains open until the independently owned backend is deployed and verified.
+
+On short landscape screens, common preferences use a closable dialog so the trace retains its native height. On other screens the header disclosure reserves space. Opening contact links closes the preference disclosure; contact icons occupy a reserved footer row, with all original company destinations retained.
