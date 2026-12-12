@@ -62,3 +62,25 @@ $('theme').addEventListener('click',()=>{const theme=document.documentElement.da
 new ResizeObserver(draw).observe(canvas);document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop();});
 acquire();
 initStudio({redraw:draw,onLeave:stop,applyPreset});
+
+// Landing views reuse the original lessons, actual recording and existing native instrument.
+function initLandingViews(){
+ const links=[...document.querySelectorAll('[data-landing-view]')],panels=[...document.querySelectorAll('[data-landing-panel]')];
+ function syncLanding(){
+  if(location.hash==='#studio')return;
+  const key=location.hash.slice(1),selected=panels.some(panel=>panel.dataset.landingPanel===key)?key:'explore';
+  for(const panel of panels){panel.hidden=panel.dataset.landingPanel!==selected;if(panel.id==='model')panel.open=!panel.hidden;}
+  for(const link of links){if(link.dataset.landingView===selected)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
+  if(selected!=='demo')$('product-demo').pause();
+  $('signal-lab').scrollTop=0;
+ }
+ const tabs=[...document.querySelectorAll('[data-experiment-tab]')];
+ function selectExperiment(key,focus=false){
+  for(const tab of tabs){const active=tab.dataset.experimentTab===key;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;if(active&&focus)tab.focus();}
+  for(const panel of document.querySelectorAll('[data-experiment-panel]'))panel.hidden=panel.dataset.experimentPanel!==key;
+ }
+ for(const tab of tabs){tab.addEventListener('click',()=>selectExperiment(tab.dataset.experimentTab));tab.addEventListener('keydown',event=>{const index=tabs.indexOf(tab);let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();selectExperiment(tabs[next].dataset.experimentTab,true);});}
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.body.classList.contains('in-studio'))$('official-social-menu').open=false;});
+ window.addEventListener('hashchange',syncLanding);syncLanding();
+}
+initLandingViews();
