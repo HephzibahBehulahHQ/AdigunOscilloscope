@@ -7,7 +7,7 @@ const hash=(text,encoding='hex')=>createHash('sha256').update(text).digest(encod
 test('served stylesheet, entry module and every imported module address their exact bytes',()=>{
  const paths=[...html.matchAll(/(?:href|src)="\.\/([^"?]+\.(?:css|mjs))\?v=([a-f0-9]{16})"/g)];assert.equal(paths.length,2);
  for(const[,file,version]of paths)assert.equal(hash(readFileSync(new URL(file,root))).slice(0,16),version,file);
- const app=readFileSync(new URL('src/app.mjs',root),'utf8'),imports=[...app.matchAll(/from '\.\/([^'?]+\.mjs)(?:\?v=([a-f0-9]{16}))?'/g)];assert.equal(imports.length,2);
+ const app=readFileSync(new URL('src/app.mjs',root),'utf8'),imports=[...app.matchAll(/from '\.\/([^'?]+\.mjs)(?:\?v=([a-f0-9]{16}))?'/g)];assert.deepEqual(imports.map(item=>item[1]).sort(),['interface.mjs','signal.mjs','studio.mjs']);
  for(const[,file,version]of imports)assert.equal(hash(readFileSync(new URL('src/'+file,root))).slice(0,16),version,file);
 });
 test('critical landing safeguards are permitted by CSP and logo dimensions are intrinsically compact',()=>{
