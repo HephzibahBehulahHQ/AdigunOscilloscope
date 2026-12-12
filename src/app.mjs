@@ -1,4 +1,4 @@
-import {initInterface} from './interface.mjs?v=ca3a639ae3e20c9b';
+import {initInterface} from './interface.mjs?v=adf7f197d2cd0e8f';
 import {capture, csv} from './signal.mjs?v=74673e01e5daec6f';
 import {enterStudio,initStudio} from './studio.mjs?v=10457ba9b41748a5';
 const $ = id => document.getElementById(id);

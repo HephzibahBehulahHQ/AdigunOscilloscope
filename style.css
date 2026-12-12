@@ -174,3 +174,21 @@ body:not(.in-studio){grid-template-columns:minmax(0,1fr)}
 #interface-options{flex:none;min-width:0;color:inherit}#interface-options>summary{list-style:none;cursor:pointer;border:1px solid var(--line,#294554);border-radius:6px;padding:7px;line-height:1}#interface-options>summary::-webkit-details-marker{display:none}#interface-options .interface-options-row{display:flex;align-items:center;gap:6px;min-width:0}#interface-options:not([open]) .interface-options-row{display:none}#interface-options[open]{display:flex;flex-direction:column;gap:5px}#interface-language{font:12px system-ui;max-width:155px;min-width:0;padding:6px;color:var(--ink,#dbedf5);background:var(--panel,#102633);border:1px solid var(--line,#294554);border-radius:6px}#interface-options button{font-size:12px;padding:6px;min-width:0}#interface-dialog{color:var(--ink,#dbedf5);background:var(--panel,#102633);border:1px solid var(--line,#294554);border-radius:12px;width:min(560px,calc(100vw - 24px));max-height:80dvh;overflow:auto;padding:16px}#interface-dialog::backdrop{background:#0009}#interface-dialog p{line-height:1.55}#interface-query{width:100%;margin:12px 0;padding:10px;background:var(--bg,#07131c);color:inherit;border:1px solid var(--line,#294554);border-radius:6px}#interface-results{display:grid;gap:6px;max-height:50dvh;overflow:auto}#interface-results button{text-align:left;padding:9px}
 @media(max-width:1000px){body>header:has(#interface-options[open]){flex-wrap:wrap}#interface-options[open]{order:10;flex-basis:100%;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center}#interface-options[open] .interface-options-row{justify-content:flex-end}#interface-language{max-width:145px}}
 @media(max-width:650px){body>header{gap:4px}body>header .brands{gap:2px}body>header .brands a{min-width:20px;padding:2px}body>header .identity-mark{width:30px}#interface-options>summary{padding:5px}#interface-options button{font-size:10px;padding:5px}#interface-language{max-width:125px;font-size:10px;padding:5px}}
+/* Native footer disclosures reserve space instead of covering the trace or another link. */
+@media(max-width:1349px){
+ body.in-studio .official-social-menu[open]{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px;min-width:0;width:100%}
+ body.in-studio .official-social-menu[open]>nav{position:static;inset:auto;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:2px;width:auto;min-width:0;max-height:none;overflow:visible;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+ body.in-studio .official-social-menu[open]>nav a{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:26px;padding:3px;font-size:10px}
+ body.in-studio .official-social-menu .contact-label{display:none}body.in-studio .official-social-menu .contact-icon{display:inline}
+}
+@media(max-height:500px){
+ body.in-studio .official-social-menu[open]{grid-row:2}
+ #interface-options .interface-options-row :is(select,button){min-height:26px;height:26px;padding:4px;font-size:10px}
+ #interface-options[open]{gap:3px}
+}
+@media(max-width:760px){
+ body.in-studio .official-social-menu[open]>summary{font-size:0;min-width:26px;min-height:26px;padding:3px;text-align:center}
+ body.in-studio .official-social-menu[open]>summary::before{content:'×';font:18px/1 system-ui}
+}
+@media(max-height:500px){#interface-options[open]>summary{box-sizing:border-box;min-height:26px;height:26px;padding:4px;font-size:13px;line-height:16px}#interface-options[open] .interface-options-row{height:26px}}
+#interface-preference-dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;width:min(480px,calc(100vw - 24px));max-height:80dvh;overflow:auto;padding:16px}#interface-preference-dialog::backdrop{background:#0009}#interface-preference-dialog .interface-options-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}#interface-preference-dialog button,#interface-preference-dialog select{min-height:36px}#interface-preference-dialog h2{margin-top:0;font-size:20px}
