@@ -21,7 +21,7 @@ node --test tests/*.test.mjs
 node scripts/build.mjs
 ```
 
-The build copies only an explicit public asset allowlist into `dist`. It excludes all source-control, workflow, test and private content. No Admin code, third-party book, customer dataset, telemetry, runtime dependency on Admin or network computation is included. Only the theme choice is stored locally.
+The build copies only an explicit public asset allowlist into `dist`. It excludes all source-control, workflow, test and private content. No Admin code, third-party book, customer dataset, telemetry, runtime dependency on Admin or network computation is included. Only the interface language and theme choices are stored locally.
 
 ## Publication
 
@@ -30,3 +30,8 @@ The build copies only an explicit public asset allowlist into `dist`. It exclude
 ## Studio workspace
 
 Open `/#studio` for the fixed viewport instrument. Desktop acquisition and measurement panels stay beside the trace; smaller screens open Controls, Measure and Tools as internally scrolling dialogs. The fixed landing uses separate Explore, Film, Resources and How it works views. The original sampling, energy and timebase lessons use keyboard-accessible tabs; their actions open the existing instrument with the actual experiment settings. Resources and longer reference material scroll inside their selected view, while the shared header and footer remain reachable. Browser Back/Forward restores the route without duplicating the instrument. All sources remain synthetic.
+
+
+## Common interface controls
+
+The preference gear provides English, German, Yorùbá (`yo`) and Nigerian Pidgin (`pcm`) for common navigation and instrument controls; specialist reference and authored data remain unchanged. The existing colour-theme button persists across landing/Studio navigation. In Studio, Search finds actual instrument controls and focuses them, opening their native panel when needed; Enter or Space operates the focused native control. Account reports the actual missing backend connection and does not simulate sign-in or a guest trial. Online account acceptance remains open until the independently owned backend is deployed and verified.

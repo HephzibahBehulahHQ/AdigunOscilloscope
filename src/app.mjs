@@ -1,3 +1,4 @@
+import {initInterface} from './interface.mjs?v=ca3a639ae3e20c9b';
 import {capture, csv} from './signal.mjs?v=74673e01e5daec6f';
 import {enterStudio,initStudio} from './studio.mjs?v=10457ba9b41748a5';
 const $ = id => document.getElementById(id);
@@ -61,7 +62,8 @@ try{const stored=localStorage.getItem('hb-scope-theme');if(['dark','light'].incl
 $('theme').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(theme);try{localStorage.setItem('hb-scope-theme',theme);}catch{}});
 new ResizeObserver(draw).observe(canvas);document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop();});
 acquire();
-initStudio({redraw:draw,onLeave:stop,applyPreset});
+const nativeStudio=initStudio({redraw:draw,onLeave:stop,applyPreset});
+initInterface({openPanel:nativeStudio.openPanel});
 
 // Landing views reuse the original lessons, actual recording and existing native instrument.
 function initLandingViews(){
