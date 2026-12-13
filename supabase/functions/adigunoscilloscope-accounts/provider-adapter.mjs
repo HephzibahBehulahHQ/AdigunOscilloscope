@@ -1,5 +1,5 @@
 // Server-only adapter; no credential is returned in a browser response.
-const PROVIDER = 'https://vnckoocsookbaqalybje.supabase.co';
+const PROVIDER = 'https://fqcbfnktdvqojyezxeis.supabase.co';
 const ALLOWED = new Set(['adigunoscilloscope_guest_trial_status','adigunoscilloscope_account_rate_limit']);
 export function productServerEnvironment({providerURL, publicKey, accountSecret, workerProof, fetcher=fetch}) {
   if (providerURL !== PROVIDER || typeof publicKey !== 'string' || !publicKey ||
