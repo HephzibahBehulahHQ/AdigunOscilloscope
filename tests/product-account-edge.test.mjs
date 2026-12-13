@@ -62,7 +62,33 @@ test('native product password plus email verification issues a real session; it 
     const begin=await f.post({step:'begin',mode:'sign-in',email:'synthetic@example.test',password:'Only synthetic product password'});assert.equal(begin.data.step,'verify');
     const verified=await f.post({step:'verify',code:'123456',tickets:{challenge:begin.data.ticketUpdates.challenge}});assert.equal(verified.data.step,'signed-in');assert.equal(verified.data.ticketUpdates.challenge,null);assert.ok(verified.data.ticketUpdates.session);assert.equal(verified.data.expiresAt-verified.data.serverNow,8*60*60*1000);assert.equal(verified.data.remainingMs,8*60*60*1000);
     const tickets={session:verified.data.ticketUpdates.session,trial:first.data.ticketUpdates.trial};const active=await f.post({step:'guest',tickets});assert.equal(active.data.step,'signed-in');assert.ok(active.data.remainingMs>240000);
-    const out=await f.post({step:'sign-out',tickets});assert.deepEqual(out.data.ticketUpdates,{session:null});assert.equal(sends,1);assert.equal(checks,2);
+    const out=await f.post({step:'sign-out',tickets});assert.deepEqual(out.data.ticketUpdates,{session:null});assert.equal(sends,1);assert.equal(checks,2);for(const privateValue of ['synthetic-provider-access','synthetic-refresh','test-only-proof','test-only-encryption-key'])assert.ok(!JSON.stringify(verified.data).includes(privateValue));
     // No requests left this process; all provider responses above are explicit fixtures.
   }finally{stub.mock.restore();}
+});
+
+test('valid trial tampering and another product signing secret cannot unlock or remint',async()=>{
+  const owner=fixture();const first=await owner.post({step:'guest',allowStart:true,installationId});
+  const original=first.data.ticketUpdates.trial,last=original.at(-1),tampered=original.slice(0,-1)+(last==='0'?'1':'0');
+  const changed=await owner.post({step:'guest',allowStart:true,installationId,tickets:{trial:tampered}});
+  assert.equal(changed.data.remainingMs,0);assert.equal(changed.data.trialAvailable,false);assert.equal(owner.leases.size,1);
+  const other=fixture();other.env.ACCOUNT_SECRET='independently-scoped-other-product-secret';
+  const rejected=await other.post({step:'guest',allowStart:true,installationId,tickets:{trial:original}});
+  assert.equal(rejected.data.remainingMs,0);assert.equal(rejected.data.trialAvailable,false);assert.equal(other.leases.size,0);
+});
+test('concurrent transport claims share the same first-entry deadline; provider DB atomicity is a separate acceptance gate',async()=>{
+  const f=fixture();const replies=await Promise.all(Array.from({length:8},()=>f.post({step:'guest',allowStart:true,installationId})));
+  assert.equal(new Set(replies.map(r=>r.data.expiresAt)).size,1);assert.equal(new Set(replies.map(r=>r.data.leaseId)).size,1);assert.equal(f.leases.size,1);
+});
+test('all other named product origins are denied and browser cookies are not a bearer transport',async()=>{
+  const f=fixture();for(const product of ['drawsheet','multieditor','iot','machinelearning','cyberspace'])assert.equal((await f.post({step:'guest'},'https://adigun'+product+'.hephzibahbehulah.com')).response.status,403);
+  const first=await f.post({step:'guest',allowStart:true,installationId});const before=f.stats();
+  const response=await f.handler(new Request(endpoint,{method:'POST',headers:{Origin:PRODUCT_ORIGIN,'Content-Type':'application/json',Cookie:'__Host-adigunoscilloscope-trial='+first.data.ticketUpdates.trial},body:JSON.stringify({step:'guest'})}));
+  const data=await response.json();assert.equal(data.remainingMs,0);assert.equal(data.trialAvailable,true);assert.deepEqual(f.stats(),before);assert.equal(response.headers.has('Set-Cookie'),false);
+});
+test('unavailable Deno-compatible getSetCookie response contract fails closed without leaking a session',async()=>{
+  const response=Response.json({step:'signed-in',remainingMs:1000});Object.defineProperty(response.headers,'getSetCookie',{value:undefined});
+  const f=fixture(),handler=createEdgeAccountHandler({core:{fetch:async()=>response},env:f.env});
+  const result=await handler(new Request(endpoint,{method:'POST',headers:{Origin:PRODUCT_ORIGIN,'Content-Type':'application/json'},body:JSON.stringify({step:'guest'})}));
+  assert.equal(result.status,503);assert.deepEqual(await result.json(),{error:'account-unavailable'});
 });

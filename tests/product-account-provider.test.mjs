@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {productServerEnvironment} from '../supabase/functions/adigunoscilloscope-accounts/provider-adapter.mjs';
-const secret='a'.repeat(72),proof='b'.repeat(72),base='https://vnckoocsookbaqalybje.supabase.co';
+const secret='a'.repeat(72),proof='b'.repeat(72),base='https://fqcbfnktdvqojyezxeis.supabase.co';
 const configured=extra=>({providerURL:base,publicKey:'test-public',accountSecret:secret,workerProof:proof,...extra});
 test('provider adapters use only fixed product RPC names and never expose server credentials as output',async()=>{
  const calls=[];const env=productServerEnvironment(configured({fetcher:async(url,init)=>{
@@ -14,7 +14,7 @@ test('provider adapters use only fixed product RPC names and never expose server
  assert.equal(JSON.parse(calls[1].init.body).allow_start,true);assert.equal(JSON.parse(calls[2].init.body).allow_start,false);
 });
 test('another provider or missing server secret is rejected before any request',()=>{
- for(const extra of [{providerURL:'https://another.supabase.co'},{accountSecret:''},{workerProof:'short'},{publicKey:''}])assert.throws(()=>productServerEnvironment(configured(extra)),/CONFIGURATION_REQUIRED/);
+ for(const extra of [{providerURL:'https://vnckoocsookbaqalybje.supabase.co'},{providerURL:'https://another.supabase.co'},{accountSecret:''},{workerProof:'short'},{publicKey:''}])assert.throws(()=>productServerEnvironment(configured(extra)),/CONFIGURATION_REQUIRED/);
 });
 test('throttle never interprets non-boolean output as success; provider errors cannot become a local lease',async()=>{
  const env=productServerEnvironment(configured({fetcher:async()=>Response.json('true')}));assert.deepEqual(await env.ACCOUNT_LIMITER.limit({key:'guest:edge-global'}),{success:false});

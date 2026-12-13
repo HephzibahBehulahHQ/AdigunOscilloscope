@@ -43,3 +43,9 @@ Run the local protocol checks with `node --test tests/product-account-*.test.mjs
 ## Authoritative response metadata
 
 Successful sign-in returns integer millisecond `expiresAt`, `serverNow` and `remainingMs`; clients must subtract observed request time and require a positive finite lifetime before unlocking. Guest responses additionally return a non-secret product-scoped opaque `leaseId` for that installation. It is a pseudonym, not an authorization credential: requests cannot use it to authenticate, extend, restart or delete a trial. Only a genuine encrypted product ticket restores access. Do not log lease/ticket identifiers or display them in the public interface.
+
+## fqcb source-only adaptation (December 2026)
+
+The owner-confirmed existing product provider is fqcbfnktdvqojyezxeis. The independently owned provider adapter is pinned to that project; the previous vncko target is rejected. This source update installs no schema, secrets or function and activates no frontend account flow. The previous rollback probe is historical evidence on the previous provider, not an installed or validated fqcb backend. A reviewed fixed-target read-only inspection (run49048181364) observed this product private schema, proposed prefixed RPC names and function slug absent on fqcb. Migration-version and mutation-capability checks remain separate.
+
+The account core, opaque bearer transport, migration and native/public instrument bytes are unchanged. Extended Node tests cover valid-ticket tampering, independent-key and cross-product-Origin rejection, immutable deadline/replay, concurrent fixture claims, browser-cookie independence and fail-closed response-header handling. A separate credential-free Deno job exercises actual loopback HTTP/WebCrypto/getSetCookie behavior; real hosted provider and cross-origin WebKit acceptance are still required before installation or client activation.

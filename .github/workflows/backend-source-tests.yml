@@ -1,0 +1,23 @@
+name: Validate independent account backend source
+on:
+  pull_request:
+    paths: ['supabase/**', 'tests/product-account-*', '.github/workflows/backend-source-tests.yml']
+  push:
+    branches: [main]
+    paths: ['supabase/**', 'tests/product-account-*', '.github/workflows/backend-source-tests.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deno-transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed
+        with:
+          deno-version: v2.9.9
+      - name: Exercise actual Deno transport on loopback only
+        run: deno test --allow-net=127.0.0.1 tests/product-account-deno-transport.test.ts
