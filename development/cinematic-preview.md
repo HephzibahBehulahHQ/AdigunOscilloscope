@@ -17,3 +17,7 @@ Resting preview now shows only original native scope plot footage, official mark
 All original learning/search/export/guide functions and one functional corporate brand/contact navigation location remain available in the action menu or original Studio. Native preferences reuse the original controls, not cloned account/project state. Tests exercise actual search/DC/alias/export paths after the menu change.
 
 The private Site build sets a presentation-only `data-cinematic-preview` attribute so its bare URL opens this entrance; product production remains opt-in and explicit `#studio` routes still open the original Studio. No auth flag or release exception changes.
+
+## Latest owner-approved layout supersedes earlier clean-screen interpretation
+
+The active candidate follows AdigunSPs: licensed Chicago aerial movie (Life with Neil, CC BY3.0), official top identity/five brand links, horizontal central product name/entry, bottom compact icon dock and slim icon footer. The earlier single-corner-menu/native-only layout described above is superseded. Full attribution and Rajdhani SIL OFL licence are local and accessible through Media credits. Native footage remains an optional scene; actual native learning, exports, search, guides and guarded Studio are preserved on demand. All implementation and media are vendored locally, without fetching another owned repository. Production remains unchanged pending approval and release gates.
