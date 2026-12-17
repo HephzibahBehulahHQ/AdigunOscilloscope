@@ -26,3 +26,5 @@ Use the existing Pages workflow as the sole publisher. Do not change DNS, domain
 ## Cinematic rollout review gate
 
 Use the local `development/release-gate.json` and `scripts/product-release-gate.mjs`; do not fetch Brand Rules at runtime. Private cinematic work stays opt-in until owner interactive preview review. Keep real native educational controls/results, four written languages with honest reference limits, accessible reduced-motion controls and all local runtime assets. Optional corporate brand links open new tabs; required build/runtime must survive deletion of any other owned repo. No fake live account evidence or copied owner exception.
+
+Resting cinematic scenes must remain minimal: native canvas-only footage or appropriate clean scene, official identity/product name, one clear entry and sparse grouped actions. Never use a full editor GUI with text/metrics as background. Lessons, full product films, preferences and company navigation belong on demand.

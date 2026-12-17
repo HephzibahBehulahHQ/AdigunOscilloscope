@@ -1,0 +1,27 @@
+{
+  "rect": {
+    "x": 11,
+    "y": 180,
+    "width": 2208,
+    "height": 1018
+  },
+  "viewport": {
+    "width": 2560,
+    "height": 1440
+  },
+  "source": "Original native #scope/capture/signal.mjs, free-running7Hz sine,1000Sps,100ms/div, triggeroff; no UI reconstruction",
+  "innerCrop": {
+    "x": 27,
+    "y": 204,
+    "width": 2176,
+    "height": 970
+  },
+  "product": "AdigunOscilloscope",
+  "kind": "Actual native scope-only background; not full editor recording or generated waveform",
+  "actions": "Existing native Studio7Hz sine,1000samples/s,10ms/div, triggeroff; real Run loop. Cropped inner #scope pixels only. No UI/trace reconstruction, overlay or fabricated counter.",
+  "durationSeconds": 10,
+  "publicVideo": "assets/demo/native-scope-background.mp4",
+  "publicPoster": "assets/demo/native-scope-background.jpg",
+  "originalFilmPreserved": "assets/demo/signal-lab-walkthrough.mp4",
+  "license": "Original product-owned native recording of synthetic example; no customer data or third-party movie"
+}

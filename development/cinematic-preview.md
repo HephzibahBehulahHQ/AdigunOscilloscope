@@ -9,3 +9,11 @@ All runtime modules/assets/build rules are owned here; system fonts require no e
 Four written learning-language variants and common interface translations are implemented. Original long scientific references remain English and no human translation approval is invented. Native/private account and physical hardware capabilities are not claimed.
 
 Validation: `node --test tests/*.test.mjs`; `node scripts/build.mjs`; `node development/verify-cinematic-native.mjs`. Actual browser evidence is `cinematic-native-evidence.json`. The strict local canonical gate remains pending and blocks production. No SPs owner exception was copied.
+
+## Owner clean-screen correction
+
+Resting preview now shows only original native scope plot footage, official mark/product name, one enter arrow and one edge action menu. No full editor GUI, acquisition controls, paragraphs, readouts, subtitle or duplicate brand/footer strips appear on the resting scene. The new ten-second background is recorded from the actual running native `#scope`, cropped inside its plot to exclude chrome/labels, with provenance in `assets/demo/native-scope-background-provenance.json`. Original complete22.8-second film remains on demand.
+
+All original learning/search/export/guide functions and one functional corporate brand/contact navigation location remain available in the action menu or original Studio. Native preferences reuse the original controls, not cloned account/project state. Tests exercise actual search/DC/alias/export paths after the menu change.
+
+The private Site build sets a presentation-only `data-cinematic-preview` attribute so its bare URL opens this entrance; product production remains opt-in and explicit `#studio` routes still open the original Studio. No auth flag or release exception changes.

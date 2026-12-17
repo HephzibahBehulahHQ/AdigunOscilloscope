@@ -41,3 +41,5 @@ On short landscape screens, common preferences use a closable dialog so the trac
 ## Cinematic candidate (owner review)
 
 `?cinema=1` opens the opt-in cinematic entrance using this product's own native recording. Experiments/search operate the same single scope canvas and original signal/acquisition engine; native CSV/PNG exports and existing guides remain available. Four written learning tasks supplement the existing common interface translations; extended technical references remain English. Production remains unchanged until preview approval and the local mandatory release gate is satisfied. See `development/cinematic-preview.md` and `development/release-gate.json`.
+
+The owner-review correction uses a clean actual native scope plot as the background, with secondary actions/brands/contact and the full original film available on demand. The private Site opens it by default without query parameters; production remains unchanged.
