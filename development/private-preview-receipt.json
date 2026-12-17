@@ -6,14 +6,14 @@
     "state": "draft unmerged",
     "url": "https://github.com/HephzibahBehulahHQ/AdigunOscilloscope/pull/17"
   },
-  "privatePreviewURL": "https://adigunoscilloscope-native-preview-20261217.balancedgnat256.chatgpt.site/?cinema=1",
+  "privatePreviewURL": "https://adigunoscilloscope-native-preview-20261217.balancedgnat256.chatgpt.site/",
   "siteId": "appgprj_6b2459cd2ef08191925c44741546a42f",
-  "deploymentId": "appgdep_6b245b5601cc819199f836804a9d4a93",
-  "versionId": "appgprj_6b2459cd2ef08191925c44741546a42f~appgver_f543256457d08191a9237d65a82331ca",
+  "deploymentId": "appgdep_6b245fa3b0948191ad58d017690ff531",
+  "versionId": "appgprj_6b2459cd2ef08191925c44741546a42f~appgver_c987413dcbb8819182c00e24e0876536",
   "deploymentStatus": "succeeded",
-  "publishedAt": "2026-12-17T22:00:01.045579+00:00",
-  "featureSource": "e46188d",
-  "packagedSource": "3681bbd93da6ffdbc9ac0b80fcb8ae7c610e26a4",
+  "publishedAt": "2026-12-17T22:18:21.808812+00:00",
+  "featureSource": "807d0752e71005976dc1761882763d5a3ba201e6",
+  "packagedSource": "fd23eeea1740c70cc46a5a230e18af6257a11cbb",
   "checks": [
     "Existing full Node suite passes",
     "Build18explicit local public assets passes",
@@ -32,5 +32,14 @@
     "No product production merge/deploy authorization assumed",
     "No copied SPs release exception"
   ],
-  "media": "Own original1280x72022.8s product recording with own poster/Englishcaptions; no stock or borrowed movie; no remote font/runtime repository dependency"
+  "media": "New original native scope-only10s recording/crop; original complete22.8s film preserved on demand.21local runtime assets.",
+  "cleanScreenCorrection": {
+    "before": "Full editor GUI was visible in background even with cinema query; duplicate strips/tagline/action cluster cluttered rest. Bare URL also selected old verbose landing.",
+    "after": "Actual native scope-only plot footage, official mark/product name, single entry arrow and one edge action menu. All secondary functions remain on demand. Bare private URL defaults clean; explicit Studio route retained.",
+    "actualPrivateVerification": "passed via supported Sites owner-only dispatch authorization header obtained from get_site; token never printed/persisted, external origins blocked. No native product auth/session injection.",
+    "verificationFile": "development/private-clean-verification.json",
+    "desktopScreenshot": "/tmp/osc-private-clean-1440-900.png",
+    "phoneScreenshot": "/tmp/osc-private-clean-320-568.png",
+    "ownerApprovalScope": "Coordinating agent visually approved private-preview correction only; no production merge/deploy approved."
+  }
 }
