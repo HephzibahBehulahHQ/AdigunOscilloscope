@@ -1,0 +1,36 @@
+{
+  "product": "AdigunOscilloscope",
+  "productionChanged": false,
+  "productionPR": {
+    "number": 17,
+    "state": "draft unmerged",
+    "url": "https://github.com/HephzibahBehulahHQ/AdigunOscilloscope/pull/17"
+  },
+  "privatePreviewURL": "https://adigunoscilloscope-native-preview-20261217.balancedgnat256.chatgpt.site/?cinema=1",
+  "siteId": "appgprj_6b2459cd2ef08191925c44741546a42f",
+  "deploymentId": "appgdep_6b245b5601cc819199f836804a9d4a93",
+  "versionId": "appgprj_6b2459cd2ef08191925c44741546a42f~appgver_f543256457d08191a9237d65a82331ca",
+  "deploymentStatus": "succeeded",
+  "publishedAt": "2026-12-17T22:00:01.045579+00:00",
+  "featureSource": "e46188d",
+  "packagedSource": "3681bbd93da6ffdbc9ac0b80fcb8ae7c610e26a4",
+  "checks": [
+    "Existing full Node suite passes",
+    "Build18explicit local public assets passes",
+    "Actual single native canvas and engine/presets preserved",
+    "Fiveviewports/4writtenlearninglanguages native browser flow passed",
+    "Actual native DC RMS/mean/frequency and input change measured",
+    "Native sample CSV and canvas PNG export/download passed",
+    "Actual alias warning/fundamental300Hz with finite sampled estimate300.63Hz",
+    "Original resources/Escape/openerfocus/reducedmotion verified"
+  ],
+  "limits": [
+    "Owner visual/content approval pending",
+    "Extended technical reference remains English; no native speaker signoff",
+    "Existing native instrument is synthetic, not calibrated physical hardware",
+    "Account backend was already disconnected/undeployed; no guest/login/privacy certification or account bypass introduced",
+    "No product production merge/deploy authorization assumed",
+    "No copied SPs release exception"
+  ],
+  "media": "Own original1280x72022.8s product recording with own poster/Englishcaptions; no stock or borrowed movie; no remote font/runtime repository dependency"
+}
