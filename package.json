@@ -1,0 +1,1 @@
+{"name":"adigunoscilloscope","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","build":"node scripts/build.mjs","check:review":"node scripts/product-release-gate.mjs --report","check:release":"node scripts/product-release-gate.mjs --release"},"devDependencies":{"@playwright/test":"1.60.0"},"engines":{"node":">=22"}}

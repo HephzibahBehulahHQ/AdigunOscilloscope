@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "product": "AdigunOscilloscope",
+  "instruction": "Private owner review candidate; no production approval or owner exception copied.",
+  "gates": [
+    {
+      "id": "cinematic-clean",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Clean cinematic shell using original native product recording; screenshots available, owner appearance approval pending.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "educational-product-truth",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Four written native sampling/DC/timebase learning tasks and expected outcomes; preserves original English technical guide. Owner content review pending.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "native-learning",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "One existing #scope canvas, original capture()/signal.mjs, actual acquisition/presets/measurements/cursors/exports. Browser evidence records real results.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "functional-controls",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Local native search/presets, modal open/close, media/motion and corporate new-tab links checked; final owner interaction review pending.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "native-studio-data",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Original instrument and local CSV/PNG exports preserved. Account UI truthfully says product backend is not deployed; no live account/save verification claimed.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "four-languages-themes",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "EN/DE/YO/PCM tasks and common controls present. Original extended technical references remain English; no full translation/native-speaker sign-off claimed.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "standalone-files-build",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "All product runtime assets/code are local; no cross-owned imports. Build explicit allowlist succeeds. Broader independent dependency audit remains scoped.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "backend-ownership",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Own Supabase function/config/migration sources preserved. Existing runtime CSP connect-src none and original interface explains accounts are not connected. No provider change or live backend certification.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "privacy-auth",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "No private account/session data in native local lesson. Existing undeployed backend and real user isolation remain unverified; no fake account mode introduced.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "licensed-media",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Only this product original native1280x72022.8s recording, poster/captions and company marks; no stock/generated borrowed video or remote font.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "responsive-accessibility-motion",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Actual five viewport geometry/hit targets, reduced-motion initial pause, native modal Escape/focus and local media checked; owner/device accessibility review pending.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "free-services",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "No purchases/provider/billing changes; buildless own runtime and existing free tooling.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "interactive-owner-review",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Real owner-private interactive Site being published; owner review remains pending.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    }
+  ],
+  "postRelease": {
+    "status": "pending",
+    "requiredEvidence": "Exact deployed source revision, existing publisher result and actual public route/core behavior; record only after release."
+  }
+}

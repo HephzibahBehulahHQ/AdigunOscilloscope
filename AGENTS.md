@@ -22,3 +22,7 @@ Run `node --test tests/*.test.mjs` and `node scripts/build.mjs`. Keep the exact-
 For interface changes, check actual browser geometry and interaction at desktop, portrait phone and short landscape sizes, including 1440×900, 320×568 and 568×320. Exercise native lesson measurements, keyboard navigation, footer collapse, Studio return and actual exports. Preserve the existing account backend and native saved-work behavior.
 
 Use the existing Pages workflow as the sole publisher. Do not change DNS, domains, billing or paid services. Verify the published assets and actual public page after deployment.
+
+## Cinematic rollout review gate
+
+Use the local `development/release-gate.json` and `scripts/product-release-gate.mjs`; do not fetch Brand Rules at runtime. Private cinematic work stays opt-in until owner interactive preview review. Keep real native educational controls/results, four written languages with honest reference limits, accessible reduced-motion controls and all local runtime assets. Optional corporate brand links open new tabs; required build/runtime must survive deletion of any other owned repo. No fake live account evidence or copied owner exception.

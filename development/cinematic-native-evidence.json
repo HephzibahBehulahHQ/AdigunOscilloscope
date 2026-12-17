@@ -1,0 +1,18 @@
+{
+  "scope": "Actual single native scope, same-origin-only browser. No live cloud accounts or physical hardware certification.",
+  "checks": [
+    "Exactly one actual native canvas; reduced-motion background starts paused",
+    "1440x900 entrance native controls fit and are pointer-reachable",
+    "320x568 entrance native controls fit and are pointer-reachable",
+    "568x320 entrance native controls fit and are pointer-reachable",
+    "390x844 entrance native controls fit and are pointer-reachable",
+    "844x390 entrance native controls fit and are pointer-reachable",
+    "Four written language learning tasks, expected outcomes and real native experiment launch labels; Escape restores opener focus",
+    "Actual search launches existing native DC preset, actual RMS/mean/frequency respond to native offset change",
+    "Actual native sample CSV and canvas PNG export/download events work",
+    "Actual 500Hz/800Sps alias preset reports fundamental fold300Hz and finite-window sampled estimate within295–305Hz; original capture engine and warning retained",
+    "Original guides/resources open on demand and return cleanly"
+  ],
+  "errors": [],
+  "status": "passed"
+}
