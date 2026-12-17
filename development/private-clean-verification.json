@@ -1,0 +1,9 @@
+{
+  "scope": "Actual owner-private bare URL and explicit Studio routes. Platform owner authorization only; no native account/session injection.",
+  "checks": [
+    "Actual bare URL defaults minimal canvas-only background entrance; no tagline/action cluster/duplicate strips",
+    "Actual menu/learning/five brand links, centre Studio entry, clean return and explicit bare/#studio route work"
+  ],
+  "errors": [],
+  "status": "passed"
+}

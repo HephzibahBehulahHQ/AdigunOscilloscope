@@ -37,3 +37,9 @@ Open `/#studio` for the fixed viewport instrument. Desktop acquisition and measu
 The preference gear provides English, German, Yorùbá (`yo`) and Nigerian Pidgin (`pcm`) for common navigation and instrument controls; specialist reference and authored data remain unchanged. The existing colour-theme button persists across landing/Studio navigation. In Studio, Search finds actual instrument controls and focuses them, opening their native panel when needed; Enter or Space operates the focused native control. Account reports the actual missing backend connection and does not simulate sign-in or a guest trial. Online account acceptance remains open until the independently owned backend is deployed and verified.
 
 On short landscape screens, common preferences use a closable dialog so the trace retains its native height. On other screens the header disclosure reserves space. Opening contact links closes the preference disclosure; contact icons occupy a reserved footer row, with all original company destinations retained.
+
+## Cinematic candidate (owner review)
+
+`?cinema=1` opens the opt-in cinematic entrance using locally licensed cinematic footage and an optional native scene. Experiments/search operate the same single scope canvas and original signal/acquisition engine; native CSV/PNG exports and existing guides remain available. Four written learning tasks supplement the existing common interface translations; extended technical references remain English. Production remains unchanged until preview approval and the local mandatory release gate is satisfied. See `development/cinematic-preview.md` and `development/release-gate.json`.
+
+The owner-review correction uses a clean actual native scope plot as the background, with secondary actions/brands/contact and the full original film available on demand. The private Site opens it by default without query parameters; production remains unchanged.

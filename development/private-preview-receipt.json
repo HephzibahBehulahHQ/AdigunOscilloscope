@@ -1,0 +1,64 @@
+{
+  "product": "AdigunOscilloscope",
+  "productionChanged": false,
+  "productionPR": {
+    "number": 17,
+    "state": "draft unmerged",
+    "url": "https://github.com/HephzibahBehulahHQ/AdigunOscilloscope/pull/17"
+  },
+  "privatePreviewURL": "https://adigunoscilloscope-native-preview-20261217.balancedgnat256.chatgpt.site/",
+  "siteId": "appgprj_6b2459cd2ef08191925c44741546a42f",
+  "deploymentId": "appgdep_6b246a0bf12081918297f47647ace580",
+  "versionId": "appgprj_6b2459cd2ef08191925c44741546a42f~appgver_116b8d504f648191b04830d075eb04f1",
+  "deploymentStatus": "succeeded",
+  "publishedAt": "2026-12-17T23:02:46.879297+00:00",
+  "featureSource": "a6fbef9aac43ce350e9ab7dfdd4d227b3702eda6",
+  "packagedSource": "27dbf55360460afbabb1b67462019960851dacc1",
+  "checks": [
+    "Existing full Node suite passes",
+    "Actual single native canvas and engine/presets preserved",
+    "Fiveviewports/4writtenlearninglanguages native browser flow passed",
+    "Actual native DC RMS/mean/frequency and input change measured",
+    "Native sample CSV and canvas PNG export/download passed",
+    "Actual alias warning/fundamental300Hz with finite sampled estimate300.63Hz",
+    "Original resources/Escape/openerfocus/reducedmotion verified",
+    "Current actual owner-private verification passed: bare default, brand links, movie/media/credits, top-right native Studio entry, original return and explicit/#studio route.",
+    "Local exact-source build:27reviewed assets."
+  ],
+  "limits": [
+    "Owner visual/content approval pending",
+    "Extended technical reference remains English; no native speaker signoff",
+    "Existing native instrument is synthetic, not calibrated physical hardware",
+    "Account backend was already disconnected/undeployed; no guest/login/privacy certification or account bypass introduced",
+    "No product production merge/deploy authorization assumed",
+    "No copied SPs release exception"
+  ],
+  "media": "Locally vendored Chicago aerial excerpt by Life with Neil, CC BY3.0; Rajdhani font SIL OFL1.1; native product scene remains optional; full product film preserved on demand.",
+  "cleanScreenCorrection": {
+    "before": "Full editor GUI was visible in background even with cinema query; duplicate strips/tagline/action cluster cluttered rest. Bare URL also selected old verbose landing.",
+    "after": "Actual native scope-only plot footage, official mark/product name, single entry arrow and one edge action menu. All secondary functions remain on demand. Bare private URL defaults clean; explicit Studio route retained.",
+    "actualPrivateVerification": "passed via supported Sites owner-only dispatch authorization header obtained from get_site; token never printed/persisted, external origins blocked. No native product auth/session injection.",
+    "verificationFile": "development/private-clean-verification.json",
+    "desktopScreenshot": "/tmp/osc-private-clean-1440-900.png",
+    "phoneScreenshot": "/tmp/osc-private-clean-320-568.png",
+    "ownerApprovalScope": "Coordinating agent visually approved private-preview correction only; no production merge/deploy approved.",
+    "supersededBy": "approvedSPsReferenceCorrection; earlier single-edge layout was rejected by owner"
+  },
+  "approvedSPsReferenceCorrection": {
+    "rule": "Top official identity and five working corporate brand links; central name and diagonal entry; additional top-right Studio entry; bottom centred icon dock and slim icon footer; all details/native tasks on demand. Earlier single-corner-menu/native-only interpretation superseded.",
+    "actualPrivateVerification": {
+      "scope": "Actual owner-private bare URL and explicit Studio routes. Platform owner authorization only; no native account/session injection.",
+      "checks": [
+        "Actual bare URL defaults approved SPs top identity/brands, central entry, bottom icon dock and slim footer with licensed Chicago movie",
+        "Actual remote movie play/pause, city/native scene selection and accessible licensed-media credits pass",
+        "Actual icon dock/learning/five brand links, centre Studio entry, clean return and explicit bare/#studio route work"
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    "rootDesktopPhoneVisualCheck": "approved before private Site publication",
+    "productionApproval": "not supplied; draft PR remains unmerged",
+    "localFrameEvidence": "Dock/header/footer fit and actual hit targets at1440x900,320x568,568x320; media play/pause, scene choice, credits and local OFL load passed. Both native top-right Studio clicks passed3viewports.",
+    "localAssets": "All required code, scenes, logo, font and licences are local; no build/runtime dependency on SPs."
+  }
+}

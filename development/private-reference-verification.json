@@ -1,0 +1,10 @@
+{
+  "scope": "Actual owner-private bare URL and explicit Studio routes. Platform owner authorization only; no native account/session injection.",
+  "checks": [
+    "Actual bare URL defaults approved SPs top identity/brands, central entry, bottom icon dock and slim footer with licensed Chicago movie",
+    "Actual remote movie play/pause, city/native scene selection and accessible licensed-media credits pass",
+    "Actual icon dock/learning/five brand links, centre Studio entry, clean return and explicit bare/#studio route work"
+  ],
+  "errors": [],
+  "status": "passed"
+}

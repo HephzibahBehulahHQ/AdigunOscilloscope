@@ -1,0 +1,18 @@
+{
+  "scope": "Approved SPs-reference cinematic entrance; actual single native scope and product controls on demand. No account/hardware certification.",
+  "checks": [
+    "Resting entrance has no tagline or lesson text; one top brand row and slim footer; one enter arrow and approved centred icon dock and slim footer",
+    "1440x900 minimal entrance bounds and actual hit targets pass",
+    "320x568 minimal entrance bounds and actual hit targets pass",
+    "568x320 minimal entrance bounds and actual hit targets pass",
+    "390x844 minimal entrance bounds and actual hit targets pass",
+    "844x390 minimal entrance bounds and actual hit targets pass",
+    "Four written language tasks remain on demand; Escape returns focus to edge action icon",
+    "All five actual corporate brand links and nine company/contact links preserved in the approved top/header and slim footer",
+    "Actual native Studio canvas/search/DC preset and offset-dependent RMS retained",
+    "Native CSV/PNG exports and real finite-window alias estimate retained; Studio return restores clean entrance",
+    "Original full product film and guides retained on demand; licensed Chicago movie default and native plot scene available locally"
+  ],
+  "errors": [],
+  "status": "passed"
+}

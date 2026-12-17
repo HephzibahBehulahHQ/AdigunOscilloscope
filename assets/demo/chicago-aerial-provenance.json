@@ -1,0 +1,13 @@
+{
+  "bundledLocally": true,
+  "media": {
+    "file": "chicago-aerial.mp4",
+    "creator": "Life with Neil",
+    "source": "https://commons.wikimedia.org/wiki/File:EVERY_ANGLE_OF_DOWNTOWN_CHICAGO_CAPTURED_BY_DRONE!.webm",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "changes": "11.98-second excerpt resized to 1920x1080, audio excluded; local poster extracted."
+  },
+  "font": "Rajdhani-SemiBold.ttf; SIL OFL1.1 in assets/fonts/Rajdhani-OFL.txt",
+  "use": "Licensed cinematic atmosphere, not a product model or a Hamburg capture. Native learning/Studio remain local and separate."
+}
