@@ -1,0 +1,323 @@
+{
+  "product": "AdigunOscilloscope",
+  "status": "merged, published and actual public native checks passed",
+  "liveURL": "https://adigunoscilloscope.hephzibahbehulah.com/",
+  "pullRequest": {
+    "number": 17,
+    "state": "merged",
+    "reviewedReleaseHead": "5632e2ab20e683eb05e9b69cbdf7aea248ef7e26",
+    "merge": "06640e73bc05f54dc5d65f93fc7df30b86f9ef3a"
+  },
+  "exactHeadRequiredCI": {
+    "run": 50182811762,
+    "conclusion": "success"
+  },
+  "existingPublisher": {
+    "run": 50183130137,
+    "conclusion": "success"
+  },
+  "approvedPrivatePackage": "27dbf55360460afbabb1b67462019960851dacc1",
+  "publicBytes": {
+    "normalCA": true,
+    "exactMergeBuildFiles": 25,
+    "files": [
+      {
+        "path": "index.html",
+        "bytes": 20650,
+        "sha256": "56b4e764f46343095e9dd25e3c284a10140e90c07f25608cf660fcdf7c7dccbe"
+      },
+      {
+        "path": "style.css",
+        "bytes": 47868,
+        "sha256": "61cce8979c93dbd1a6ac0cfdac8bc2af1ba4fee11f47d8717543cc36b22f52e1"
+      },
+      {
+        "path": "resources/examples.json",
+        "bytes": 1708,
+        "sha256": "70bb6fbf00f2a961c6f27b5d659c3e126204f87cb09e706006e7fbe60b59dd98"
+      },
+      {
+        "path": "resources/signal-lab-guide.md",
+        "bytes": 3513,
+        "sha256": "73eebe02ce8c369fc6f3b18e8e405c4792552a7074694fa2afbbeafc3d995cf4"
+      },
+      {
+        "path": "resources/dc-plus-ac.csv",
+        "bytes": 31122,
+        "sha256": "e5ac50951f7f9ea4177946c8c183115ea2ae7cf881ceb71b58a74acc58b6d2b0"
+      },
+      {
+        "path": "resources/aliasing-500hz-800sps.csv",
+        "bytes": 2492,
+        "sha256": "17f3e279c8667f15d1d961035ad192a450311da2f54a42466cdca8f6eead31e1"
+      },
+      {
+        "path": "src/signal.mjs",
+        "bytes": 3971,
+        "sha256": "74673e01e5daec6f21d2ecd05a1979ad6f809397e29034969e9a9b8755fbdff9"
+      },
+      {
+        "path": "src/studio.mjs",
+        "bytes": 5111,
+        "sha256": "10457ba9b41748a5a8dd16d4b94722783b323efe26c48f4a5097f89e685f5126"
+      },
+      {
+        "path": "src/app.mjs",
+        "bytes": 28688,
+        "sha256": "3b78ba513a656ebf5fd99b64ad94f2ca6fd8ae4799e496b6dc7e6ca0211c65df"
+      },
+      {
+        "path": "src/interface.mjs",
+        "bytes": 13040,
+        "sha256": "adf7f197d2cd0e8f3f4e8c4fce531a0c4bfccb308d704b9f08a83cffe2a65609"
+      },
+      {
+        "path": ".well-known/hb-product.json",
+        "bytes": 317,
+        "sha256": "64c92422db0f2dd328616df5c8ee8ad90a3be55e519aa117ae40caf999d6d421"
+      },
+      {
+        "path": "assets/brand/hephzibah-behulah-official.jpg",
+        "bytes": 54461,
+        "sha256": "409c401be5189b80593797cbaf00a3a42a91ab8c0645e3648ff91205b47d4c95"
+      },
+      {
+        "path": "assets/brand/hephzibah-behulah-mark.png",
+        "bytes": 28510,
+        "sha256": "3c2eeb20932fbca0b4c62c0724e302211e572c4d197f1c3605fe6ad15176a0e1"
+      },
+      {
+        "path": "assets/brand/company-official.jpg",
+        "bytes": 54461,
+        "sha256": "409c401be5189b80593797cbaf00a3a42a91ab8c0645e3648ff91205b47d4c95"
+      },
+      {
+        "path": "assets/fonts/Rajdhani-SemiBold.ttf",
+        "bytes": 390340,
+        "sha256": "94bbd25a18ca665999feb05a537de9fd2b860dcfb78bbe9ca00270825bf235da"
+      },
+      {
+        "path": "assets/fonts/Rajdhani-OFL.txt",
+        "bytes": 4373,
+        "sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f"
+      },
+      {
+        "path": "assets/demo/signal-lab-walkthrough.en.vtt",
+        "bytes": 466,
+        "sha256": "b923f6e2aff65ac93d12d28f8efefd53fcbc4a3f9b4d83d233a0e10a5dfcb6af"
+      },
+      {
+        "path": "assets/demo/signal-lab-walkthrough.mp4",
+        "bytes": 224549,
+        "sha256": "a0e2af62965cc43366f3e56c1f4ff5f0baa94b22482a875c89660ce25629c544"
+      },
+      {
+        "path": "assets/demo/chicago-aerial.mp4",
+        "bytes": 5083318,
+        "sha256": "c3a20e4d212650a80eb6d07a8c740cd037aaf5fe9f14d5aaa6063af7e785aeef"
+      },
+      {
+        "path": "assets/demo/chicago-aerial.jpg",
+        "bytes": 227202,
+        "sha256": "393e51569a3900c7aabd7dfdde6c6ed126315ae87a91631cf5decc804e633326"
+      },
+      {
+        "path": "assets/demo/signal-lab-walkthrough.jpg",
+        "bytes": 155776,
+        "sha256": "6224c8357836122f7efaca739126b5cd77ff52e359b2387373f9153c7b7165b9"
+      },
+      {
+        "path": "assets/demo/native-scope-background-provenance.json",
+        "bytes": 1016,
+        "sha256": "00fb6b9aa7d47f2371ed8e53ebfaa91834456f815c31239442b0f74a587502b3"
+      },
+      {
+        "path": "assets/demo/native-scope-background.mp4",
+        "bytes": 954753,
+        "sha256": "f3b6a1c694d8d23e54fffff4eb218006d2c709e79ef1de15805aef607b54c8bf"
+      },
+      {
+        "path": "assets/demo/native-scope-background.jpg",
+        "bytes": 63165,
+        "sha256": "46c771210292f8eb6a15f51b32a107ef584df170da5ab2a4bff1ca63e6a2e29c"
+      },
+      {
+        "path": "assets/demo/chicago-aerial-provenance.json",
+        "bytes": 636,
+        "sha256": "5b3d833aa3204781f5609c86407912b4235166edf6a769c178b317f488c40a05"
+      }
+    ]
+  },
+  "approvedPreviewComparison": {
+    "status": "passed",
+    "reviewedPrivatePackage": "27dbf55360460afbabb1b67462019960851dacc1",
+    "publicComparisonBasedOn": "Actual normal-CA public bytes first matched current merged build; local immutable approved package compared here",
+    "files": [
+      {
+        "path": "index.html",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "style.css",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "resources/examples.json",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "resources/signal-lab-guide.md",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "resources/dc-plus-ac.csv",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "resources/aliasing-500hz-800sps.csv",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "src/signal.mjs",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "src/studio.mjs",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "src/app.mjs",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "src/interface.mjs",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": ".well-known/hb-product.json",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "assets/brand/hephzibah-behulah-official.jpg",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "assets/brand/hephzibah-behulah-mark.png",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "assets/brand/company-official.jpg",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "assets/fonts/Rajdhani-SemiBold.ttf",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "assets/fonts/Rajdhani-OFL.txt",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "assets/demo/signal-lab-walkthrough.en.vtt",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "assets/demo/signal-lab-walkthrough.mp4",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "assets/demo/chicago-aerial.mp4",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "assets/demo/chicago-aerial.jpg",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "assets/demo/signal-lab-walkthrough.jpg",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "assets/demo/native-scope-background-provenance.json",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "assets/demo/native-scope-background.mp4",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "assets/demo/native-scope-background.jpg",
+        "rawExact": true,
+        "normalization": null
+      },
+      {
+        "path": "assets/demo/chicago-aerial-provenance.json",
+        "rawExact": true,
+        "normalization": null
+      }
+    ],
+    "releaseMetadata": "No build metadata difference"
+  },
+  "independentRootProof": {
+    "receiptPath": "/workspace/shared/oscilloscope-independent-approved-public.json",
+    "result": "passed",
+    "comparison": "Osc core raw bytes match approved package; Simulator markup/modules differ only by literal build cache token ?v=a55ea600225f3022126f; approved CSS/cinema/video raw bytes match."
+  },
+  "actualPublicNativeVerification": {
+    "scope": "Approved SPs-reference cinematic entrance; actual single native scope and product controls on demand. No account/hardware certification.",
+    "checks": [
+      "Resting entrance has no tagline or lesson text; one top brand row and slim footer; one enter arrow and approved centred icon dock and slim footer",
+      "1440x900 minimal entrance bounds and actual hit targets pass",
+      "320x568 minimal entrance bounds and actual hit targets pass",
+      "568x320 minimal entrance bounds and actual hit targets pass",
+      "390x844 minimal entrance bounds and actual hit targets pass",
+      "844x390 minimal entrance bounds and actual hit targets pass",
+      "Four written language tasks remain on demand; Escape returns focus to edge action icon",
+      "All five actual corporate brand links and nine company/contact links preserved in the approved top/header and slim footer",
+      "Actual native Studio canvas/search/DC preset and offset-dependent RMS retained",
+      "Native CSV/PNG exports and real finite-window alias estimate retained; Studio return restores clean entrance",
+      "Original full product film and guides retained on demand; licensed Chicago movie default and native plot scene available locally"
+    ],
+    "errors": [],
+    "status": "passed"
+  },
+  "actualPublicMediaAndFrameVerification": "Passed both normal public bare URLs: top/centre/dock/footer geometry+hit targets3viewports, credits/local font link, real decoded videoWidth/readyState/currentTime play/pause, native/city scene selection.",
+  "authorization": {
+    "record": "development/owner-authorized-release.json",
+    "scope": "explicit-owner-approved-preview-release-2026-12-17",
+    "sourceDigest": "a1ed4f5ec90ee5fea77d3dc49cf06d0d05cb443bf4185be8eff366261ecbb45d",
+    "canonicalGateStatuses": "All13pending outcomes remain pending; no blanket privacy/account/backend/native-speaker/hardware certification."
+  },
+  "limits": [
+    "No secure native account/member sessions were supplied or fabricated; cloud/member save/reopen and cross-user privacy remain unverified.",
+    "Native browser QA used own-origin requests and blocked account APIs; no users/emails/provider/auth flags/credentials/schema/billing changed.",
+    "Normal-CA curl establishes public bytes. Chromium ignoreHTTPSErrors was only an explicit environment-proxy-CA accommodation, not native session bypass.",
+    "Osc CSP remains connect-src none. Native movie/image decoding checks respect media/img CSP; separate normal-CA curl verified exact bytes.",
+    "Approved MP4 runtime/layout preserved; unreviewed WebM/design changes not included."
+  ],
+  "followUpState": "No further runtime/design edits; other product releases remain separately gated.",
+  "separateNotification": "Existing company-homepage notification run50183215093 failed separately after successful publication; not a product runtime dependency. No credentials or other repos changed."
+}
