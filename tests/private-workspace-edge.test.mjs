@@ -11,7 +11,7 @@ function fixture(){const users={A:{id:uuid(1),email:'a@example.test',email_confi
   const name=url.pathname.split('/').at(-1);state.rpcs.push(name);
   if(['adigunoscilloscope_check_product_password','adigunoscilloscope_verify_product_session','adigunoscilloscope_activate_product_account'].includes(name)){assert.equal(body.worker_proof,env.ACCOUNT_RPC_PROOF);return Response.json(true)}
   assert.ok(user,'Captured provider bearer required');assert.equal(init.redirect,'error');
-  if(name==='adigunoscilloscope_session_info')return Response.json(state.revoked.has(token)?null:{userId:user.id,sessionEpoch:state.epochs[token],serverNow:Date.now(),expiresAt:Date.now()+3600000});
+  if(name==='adigunoscilloscope_session_info'){const serverNow=Date.now();return Response.json(state.revoked.has(token)?null:{userId:user.id,sessionEpoch:state.epochs[token],serverNow,expiresAt:serverNow+3600000});}
   if(name==='adigunoscilloscope_revoke_product_session'){if(state.revocationFailure)return Response.json({code:'provider-unavailable'},{status:503});const already=state.revoked.has(token);state.revoked.add(token);return Response.json(!already)}
   assert.equal(body.worker_proof,env.ACCOUNT_RPC_PROOF);const key=user.id+':'+body.project_id;
   if(name==='adigunoscilloscope_save_project'){const project={id:body.project_id,name:body.project_name,revision:1,document:body.project_document};state.projects.set(key,project);return Response.json(project)}
