@@ -12,7 +12,8 @@ export class ProductAccountClient{
  authRecord(raw=this.read(authRecordKey)){try{const record=JSON.parse(raw);return record&&typeof record.ownerId==='string'&&typeof record.sessionEpoch==='string'&&typeof record.nonce==='string'&&opaque(record.ticket)?{...record,raw}:null}catch{return null}}
  markerKey(record){return authDenialPrefix+record.nonce}
  markerAllowed(record){return this.read(this.markerKey(record))==='1'}
- probeMarker(record){return this.write(this.markerKey(record),'0')&&this.write(this.markerKey(record),'1')}
+ // A probe must never emit the permanent logout marker to another tab.
+ probeMarker(record){return this.write(this.markerKey(record),'2')&&this.write(this.markerKey(record),'1')}
  capture({allowExpired=false}={}){const generation=this.generation,raw=this.read(authRecordKey),record=this.authRecord(raw);return()=>!this.closed&&generation===this.generation&&(allowExpired||this.now()<this.deadline)&&this.read(authRecordKey)===raw&&(this.state.status!=='member'||record&&this.markerAllowed(record));}
  invalidate(status='locked',reason='authority-changed'){
   const previous=this.state;this.generation++;this.cancelTimer(this.timer);this.timer=null;for(const controller of this.requests)controller.abort();this.requests.clear();this.deadline=0;this.state={status,user:null,reason};this.onInvalidate(previous,reason);this.onChange(this.state);

@@ -1,4 +1,4 @@
-import {ProductAccountClient,browserInstallationId,authRecordKey,authDenialPrefix} from './account-client.mjs?v=8fbe1444f3271062';
+import {ProductAccountClient,browserInstallationId,authRecordKey,authDenialPrefix} from './account-client.mjs?v=c6484680a1733045';
 import {createNativeProject,parseNativeProject,encodeNativeProject,writeNativeFile} from './native-project.mjs?v=0569ae11bb264684';
 import {deviceProjects,encodeAvatar} from './project-store.mjs?v=7e9b20d74429d3d0';
 import {accountCopy,readAccountCopy} from './account-copy.mjs?v=e92ca2408877be8d';
