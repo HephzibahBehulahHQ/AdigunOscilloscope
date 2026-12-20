@@ -1,11 +1,11 @@
-// New static-product transport prototype. Not deployed or wired to a public page.
+// Product-owned opaque-ticket transport. Updated private workspace contract requires independent deployment.
 export const PRODUCT_ORIGIN = 'https://adigunoscilloscope.hephzibahbehulah.com';
 const SLUG = 'adigunoscilloscope-accounts';
 const COOKIE_PREFIX = '__Host-adigunoscilloscope-';
 const TICKETS = Object.freeze({challenge:'account', trial:'trial', session:'session'});
-const FIELDS = new Set(['step','mode','email','password','code','allowStart','installationId','tickets']);
-const SEALED = /^[0-9a-f]{24}\.(?:[0-9a-f]{2}){17,1024}$/;
-const MAX = 16384;
+const FIELDS = new Set(['step','mode','email','password','code','allowStart','installationId','tickets','project','projectId','expectedRevision','pageOffset','pageSize','profile','expectedOwnerId','expectedSessionEpoch']);
+const SEALED = /^[0-9a-f]{24}\.(?:[0-9a-f]{2}){17,8192}$/;
+const MAX = 1114112;
 async function readJSON(request) {
   const reader = request.body?.getReader(); if (!reader) throw Error('body');
   const chunks = []; let length = 0;
@@ -19,11 +19,14 @@ async function readJSON(request) {
   for (const chunk of chunks) { bytes.set(chunk,offset); offset += chunk.byteLength; }
   const value = JSON.parse(new TextDecoder().decode(bytes));
   if (!value || Array.isArray(value) || typeof value !== 'object' || Object.keys(value).some(k => !FIELDS.has(k))) throw Error('body');
+  if(!['save-project','save-profile'].includes(value.step)&&length>16384)throw Error('body');
   return value;
 }
-function reply(status, payload, cors = false) {
+function reply(status, payload, cors = false, retryAfter = null) {
   const headers = {'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
+  if(retryAfter&&retryAfter.length<=128)headers['Retry-After']=retryAfter;
   if (cors) {
+    headers['Access-Control-Expose-Headers']='Retry-After';
     headers['Access-Control-Allow-Origin'] = PRODUCT_ORIGIN;
     headers['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
     headers['Access-Control-Allow-Headers'] = 'content-type';
@@ -76,7 +79,7 @@ export function createEdgeAccountHandler({core, env}) {
         else if (SEALED.test(value)) updates[kind]=value;
         else throw Error('response');
       }
-      return reply(result.status,{...payload,ticketUpdates:updates},true);
+      return reply(result.status,{...payload,ticketUpdates:updates},true,result.status===429?result.headers.get("Retry-After"):null);
     } catch { return reply(503,{error:'account-unavailable'},true); }
   };
 }

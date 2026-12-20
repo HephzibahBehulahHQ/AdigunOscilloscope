@@ -1,10 +1,15 @@
-import {initInterface} from './interface.mjs?v=adf7f197d2cd0e8f';
+import {initAccountUI} from './account-ui.mjs?v=3c3e78489e676a03';
+import {restoreNativeRecord} from './native-project.mjs?v=0569ae11bb264684';
+import {initInterface} from './interface.mjs?v=3e8ce2c0e39d155a';
 import {capture, csv} from './signal.mjs?v=74673e01e5daec6f';
 import {enterStudio,initStudio} from './studio.mjs?v=10457ba9b41748a5';
 const $ = id => document.getElementById(id);
 const canvas = $('scope'), context = canvas.getContext('2d');
 let record = null, activeCursor = 'a', cursors = {a:null,b:null}, running = false, timer = null;
 const controls = $('controls');
+let nativeAccount=null,instrumentLocked=false,authorityGeneration=0,pendingPublicPreset=null;
+const canEdit=()=>!instrumentLocked&&(!nativeAccount||nativeAccount.canEdit());
+const edited=detail=>nativeAccount?.changed(detail);
 const units = (value, unit, decimals=3) => Number.isFinite(value) ? `${Number(value.toFixed(decimals)).toLocaleString('en-US', {maximumFractionDigits:decimals})} ${unit}` : 'Unavailable';
 const seconds = v => Math.abs(v) < .001 ? units(v*1e6,'µs',2) : units(v*1000,'ms',3);
 function options(){return {shape:$('shape').value,frequency:Number($('frequency').value),amplitude:Number($('amplitude').value),offset:Number($('offset').value),sampleRate:Number($('sample-rate').value),secondsPerDivision:Number($('timebase').value),trigger:$('trigger').checked,triggerLevel:Number($('trigger-level').value)};}
@@ -31,9 +36,7 @@ function draw(){
  context.fillStyle='#6d9bb2';context.font='10px monospace';context.fillText(`SYNTHETIC · ${record.samples.length} SAMPLES · ${record.sampleRate} S/s`,12,height-12);context.fillText(`${Number($('volts-div').value)} V/div · ${seconds(record.requestedDuration/10)}/div`,12,14);
 }
 function clearCapture(message){$('capture-state').textContent='NO CAPTURE';record=null;cursors={a:null,b:null};$('error').hidden=false;$('error').textContent=message;for(const id of ['vpp','rms','mean','measured-frequency'])$(id).textContent='—';$('warning').textContent='No valid capture. Adjust the settings shown in the acquisition panel.';$('warning').className='notice';$('sample-count').textContent='No capture';$('trigger-status').textContent='No capture';$('export-csv').disabled=true;$('export-image').disabled=true;cursorReadout();draw();}
-function acquire(){
- try{
-  const settings=options();record=capture(settings,running?(performance.now()/1000*settings.frequency)%1:0);
+function renderCapture(settings=options()){
   $('error').hidden=true;$('export-csv').disabled=false;$('export-image').disabled=false;
   const m=record.measurements;$('vpp').textContent=units(m.peakToPeak,'V');$('rms').textContent=units(m.rms,'V');$('mean').textContent=units(m.mean,'V');$('measured-frequency').textContent=m.estimatedFrequency===null?'Unavailable':units(m.estimatedFrequency,'Hz',2);
   $('axis-volts').textContent=units(Number($('volts-div').value),'V / div',1);$('axis-time').textContent=`${seconds(settings.secondsPerDivision)} / div`;$('sample-count').textContent=`${record.samples.length.toLocaleString('en-US')} samples · ${units(settings.sampleRate,'S/s',0)}`;
@@ -42,20 +45,23 @@ function acquire(){
   const message=record.undersampled?`Under-sampled: source ${units(settings.frequency,'Hz',0)} is at or above Nyquist (${units(settings.sampleRate/2,'Hz',0)}). The fundamental folds to ${units(record.alias,'Hz',2)}; the displayed samples cannot identify the original source frequency.`:settings.shape==='sine'?`Source ${units(settings.frequency,'Hz',0)} · Nyquist ${units(settings.sampleRate/2,'Hz',0)}. Measurements use this finite sampled window.`:'Ideal waveform with higher harmonics. Sampling above twice the fundamental alone does not preserve sharp edges.';
   $('warning').textContent=message+(clipped?' Trace is clipped by the vertical display scale; exported samples remain unchanged.':'');$('warning').className=record.undersampled||clipped?'notice alias':'notice';
   cursorReadout();draw();
- }catch(error){if(running)stop();clearCapture(error.message);}
+}
+function acquire(){
+ if(!canEdit())return;try{const settings=options();record=capture(settings,running?(performance.now()/1000*settings.frequency)%1:0);renderCapture(settings);edited();}catch(error){if(running)stop();clearCapture(error.message);}
 }
 function stop(){running=false;clearInterval(timer);timer=null;$('run').textContent='▶ Run';$('capture-state').textContent='CAPTURED';}
-$('run').addEventListener('click',()=>{if(running){stop();return;}running=true;$('run').textContent='Ⅱ Pause';$('capture-state').textContent='RUNNING';acquire();if(running)timer=setInterval(acquire,200);});
-$('capture').addEventListener('click',()=>{stop();acquire();});
+$('run').addEventListener('click',()=>{if(!canEdit())return;if(running){stop();return;}running=true;$('run').textContent='Ⅱ Pause';$('capture-state').textContent='RUNNING';acquire();if(running)timer=setInterval(acquire,200);});
+$('capture').addEventListener('click',()=>{if(!canEdit())return;stop();acquire();});
 controls.addEventListener('submit',e=>e.preventDefault());controls.addEventListener('input',()=>{stop();acquire();});controls.addEventListener('change',()=>{stop();acquire();});
-for(const name of ['a','b'])$('cursor-'+name).addEventListener('click',()=>{activeCursor=name;for(const n of ['a','b'])$('cursor-'+n).setAttribute('aria-pressed',String(n===name));});
-canvas.addEventListener('keydown',event=>{if(!record||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const step=event.shiftKey?10:1,current=cursors[activeCursor]??0;cursors[activeCursor]=event.key==='Home'?0:event.key==='End'?record.samples.length-1:Math.max(0,Math.min(record.samples.length-1,current+(event.key==='ArrowRight'?step:-step)));cursorReadout();draw();});
-canvas.addEventListener('click',event=>{if(!record)return;const rect=canvas.getBoundingClientRect(),fraction=Math.min(1,Math.max(0,(event.clientX-rect.left)/rect.width));cursors[activeCursor]=Math.min(record.samples.length-1,Math.round(fraction*record.requestedDuration*record.sampleRate));cursorReadout();draw();});
+for(const name of ['a','b'])$('cursor-'+name).addEventListener('click',()=>{if(!canEdit())return;activeCursor=name;for(const n of ['a','b'])$('cursor-'+n).setAttribute('aria-pressed',String(n===name));});
+canvas.addEventListener('keydown',event=>{if(!canEdit()||!record||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const step=event.shiftKey?10:1,current=cursors[activeCursor]??0;cursors[activeCursor]=event.key==='Home'?0:event.key==='End'?record.samples.length-1:Math.max(0,Math.min(record.samples.length-1,current+(event.key==='ArrowRight'?step:-step)));cursorReadout();draw();edited();});
+canvas.addEventListener('click',event=>{if(!canEdit()||!record)return;const rect=canvas.getBoundingClientRect(),fraction=Math.min(1,Math.max(0,(event.clientX-rect.left)/rect.width));cursors[activeCursor]=Math.min(record.samples.length-1,Math.round(fraction*record.requestedDuration*record.sampleRate));cursorReadout();draw();edited();});
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-$('export-csv').addEventListener('click',()=>{if(record)download(new Blob([csv(record)],{type:'text/csv;charset=utf-8'}),'adigun-oscilloscope-samples.csv');});
-$('export-image').addEventListener('click',()=>{if(record)canvas.toBlob(blob=>{if(blob)download(blob,'adigun-oscilloscope-trace.png');},'image/png');});
+$('export-csv').addEventListener('click',()=>{if(canEdit()&&record)download(new Blob([csv(record)],{type:'text/csv;charset=utf-8'}),'adigun-oscilloscope-samples.csv');});
+$('export-image').addEventListener('click',()=>{const generation=authorityGeneration,source=record;if(canEdit()&&source)canvas.toBlob(blob=>{if(blob&&generation===authorityGeneration&&source===record&&canEdit())download(blob,'adigun-oscilloscope-trace.png');},'image/png');});
 const presets={alias:{frequency:500,amplitude:2,offset:0,'sample-rate':800,timebase:.01,shape:'sine'},dc:{frequency:1000,amplitude:2,offset:3,'sample-rate':100000,timebase:.001,shape:'sine','volts-div':2},time:{frequency:1000,amplitude:2,offset:0,'sample-rate':100000,timebase:.001,shape:'sine','volts-div':1}};
-function applyPreset(preset){if(!Object.hasOwn(presets,preset))return;stop();for(const [id,value]of Object.entries(presets[preset]))$(id).value=String(value);$('trigger').checked=preset!=='alias';cursors={a:null,b:null};acquire();$('studio-preset').value=preset;enterStudio();}
+function setPresetValues(preset){for(const [id,value]of Object.entries(presets[preset]))$(id).value=String(value);$('trigger').checked=preset!=='alias';cursors={a:null,b:null};$('studio-preset').value=preset;}
+function applyPreset(preset){if(!Object.hasOwn(presets,preset))return;edited({kind:'new'});stop();pendingPublicPreset=preset;setPresetValues(preset);if(canEdit()){pendingPublicPreset=null;acquire();}enterStudio();}
 for(const button of document.querySelectorAll('[data-preset], [data-example-preset]'))button.addEventListener('click',()=>applyPreset(button.dataset.preset||button.dataset.examplePreset));
 function applyTheme(theme){document.documentElement.dataset.theme=theme;$('theme').setAttribute('aria-label',`Switch to ${theme==='dark'?'light':'dark'} theme`);}
 try{const stored=localStorage.getItem('hb-scope-theme');if(['dark','light'].includes(stored))applyTheme(stored);}catch{}
@@ -63,7 +69,15 @@ $('theme').addEventListener('click',()=>{const theme=document.documentElement.da
 new ResizeObserver(draw).observe(canvas);document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop();});
 acquire();
 const nativeStudio=initStudio({redraw:draw,onLeave:stop,applyPreset});
-initInterface({openPanel:nativeStudio.openPanel});
+initInterface({openPanel:nativeStudio.openPanel,onAccount:()=>nativeAccount?.openAccount()});
+function setNativeSettings(settings){for(const[id,key]of[['shape','shape'],['frequency','frequency'],['amplitude','amplitude'],['offset','offset'],['sample-rate','sampleRate'],['timebase','secondsPerDivision'],['trigger-level','triggerLevel'],['volts-div','voltsPerDivision']])$(id).value=String(settings[key]);$('trigger').checked=settings.trigger;$('sample-dots').checked=settings.showSampleDots;}
+nativeAccount=initAccountUI({
+ readState:()=>({settings:{...options(),voltsPerDivision:Number($('volts-div').value),showSampleDots:$('sample-dots').checked},record,cursors:{...cursors},activeCursor}),
+ hasRecord:()=>Boolean(record),pause:stop,captureDefault:acquire,
+ restoreState:project=>{stop();setNativeSettings(project.settings);record=restoreNativeRecord(project);cursors={...project.cursors};activeCursor=project.activeCursor;for(const name of['a','b'])$('cursor-'+name).setAttribute('aria-pressed',String(name===activeCursor));renderCapture();},
+ setLocked:locked=>{instrumentLocked=locked;if(locked){authorityGeneration++;stop();}document.querySelector('#lab-workspace').inert=locked;for(const panel of document.querySelectorAll('.studio-panel')){panel.inert=locked;if(locked&&panel.open&&panel.matches(':modal'))panel.close();}$('studio-preset').disabled=locked;if(!locked&&pendingPublicPreset){const preset=pendingPublicPreset;pendingPublicPreset=null;setPresetValues(preset);acquire();}},
+ clearState:reason=>{if(!['background','restore','verified-transition'].includes(reason))pendingPublicPreset=null;stop();setNativeSettings({shape:'sine',frequency:1000,amplitude:2,offset:0,sampleRate:100000,secondsPerDivision:.001,trigger:true,triggerLevel:0,voltsPerDivision:1,showSampleDots:true});activeCursor='a';cursors={a:null,b:null};$('studio-preset').value='custom';clearCapture('');},
+});
 
 // Landing views reuse the original lessons, actual recording and existing native instrument.
 function initLandingViews(){

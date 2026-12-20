@@ -20,3 +20,8 @@ test('throttle never interprets non-boolean output as success; provider errors c
  const env=productServerEnvironment(configured({fetcher:async()=>Response.json('true')}));assert.deepEqual(await env.ACCOUNT_LIMITER.limit({key:'guest:edge-global'}),{success:false});
  const down=productServerEnvironment(configured({fetcher:async()=>Response.json({error:'private-provider-detail'},{status:403})}));await assert.rejects(down.GUEST_TRIALS.claim('c'.repeat(64)),/PRODUCT_ACCOUNT_PROVIDER_UNAVAILABLE/);
 });
+test('one adapter allowlist covers Auth and private RPCs while rejecting foreign routes, missing bearer and injected proof/owner',async()=>{
+ let requests=0;const env=productServerEnvironment(configured({fetcher:async()=>{requests++;return Response.json({})}}));
+ for(const fn of[()=>env.PRODUCT_PROVIDER.rpc('adigunbible_get_profile',{},'fixture-token'),()=>env.PRODUCT_PROVIDER.rpc('adigunoscilloscope_get_profile',{}),()=>env.PRODUCT_PROVIDER.rpc('adigunoscilloscope_get_project',{project_id:'x',user_id:'foreign'},'fixture-token'),()=>env.PRODUCT_PROVIDER.rpc('adigunoscilloscope_session_info',{worker_proof:proof},'fixture-token'),()=>env.PRODUCT_PROVIDER.auth('/auth/v1/admin/users',{},'fixture-token'),()=>env.PRODUCT_PROVIDER.auth('/auth/v1/otp?redirect_to=https://elsewhere.example',{email:'fixture@example.test',create_user:false}),()=>env.PRODUCT_PROVIDER.auth('/auth/v1/user',undefined,undefined,'GET')])assert.throws(fn,/NOT_ALLOWED/);
+ assert.equal(requests,0);
+});

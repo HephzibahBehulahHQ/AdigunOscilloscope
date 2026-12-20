@@ -26,7 +26,7 @@ async function handleRequest(request, env, origin) {
     !env.SUPABASE_PUBLISHABLE_KEY ||
     !env.ACCOUNT_SECRET ||
     !env.ACCOUNT_RPC_PROOF ||
-    !env.ACCOUNT_LIMITER
+    !env.ACCOUNT_LIMITER || !env.PRODUCT_PROVIDER
   ) {
     return reply(503, { error: "account-unavailable" });
   }
@@ -39,15 +39,17 @@ async function handleRequest(request, env, origin) {
     if (!(await env.ACCOUNT_LIMITER.limit({ key: bucket + ip })).success)
       return reply(429, { error: "wait-and-retry" });
     if (body?.step === "guest") return await guestTrial(body, request, env);
-    if (body?.step === "sign-out")
-      return reply(200, { step: "signed-out" }, cookie("", 0, sessionCookieName));
+    if (body?.step === "sign-out") return await signOutVerified(request,env);
+    if (body?.step === "session") return await privateOperation(body,request,env);
+    if (["save-project","list-projects","get-project","delete-project","get-profile","save-profile"].includes(body?.step)) return await privateOperation(body,request,env);
     if (body?.step === "begin") {
       return await begin(body, env, origin);
     }
     if (body?.step === "verify")
       return await verify(body, request, env, origin);
     return reply(400, { error: "invalid-request" });
-  } catch {
+  } catch(error) {
+    if(error?.code==="PROVIDER_RATE_LIMIT")return reply(429,{error:"wait-and-retry"},undefined,error.retryAfter?{"Retry-After":error.retryAfter}:{});
     return reply(503, { error: "account-unavailable" });
   }
 }
@@ -64,8 +66,11 @@ function readCookie(request, name) {
 async function guestTrial(body, request, env) {
   const session = await open(env, readCookie(request, sessionCookieName));
   const now = Date.now();
-  if (session?.kind === "session" && session.expiresAt > now)
-    return reply(200, { step: "signed-in", expiresAt: session.expiresAt, serverNow: now, remainingMs: session.expiresAt - now });
+  if (session?.kind === "session") {
+    const authority=await verifiedWorkspaceSession(request,env);
+    if(!authority)return reply(401,{error:"product-session-required"},cookie("",0,sessionCookieName));
+    return reply(200,sessionMetadata(authority));
+  }
   const saved = readCookie(request, guestCookieName);
   const trial = saved ? await open(env, saved) : null;
   if (!env.GUEST_TRIALS) return reply(503, { error: "account-unavailable" });
@@ -218,40 +223,73 @@ async function verify(body, request, env, origin) {
     );
   if (registration) return reply(200, { step: "registered" }, cleared);
   if (recovery) return reply(200, { step: "password-reset" }, cleared);
-  const serverNow = Date.now();
-  const expiresAt = serverNow + sessionAge * 1000;
-  const sessionValue = await seal(env, {kind: "session", expiresAt});
-  return reply(200, {step: "signed-in", expiresAt, serverNow, remainingMs: sessionAge * 1000}, [
-    cleared,
-    cookie(sessionValue, sessionAge, sessionCookieName),
-  ]);
+  const info=await workspaceRpc(env,"session_info",{},session.access_token);
+  if(!validSessionInfo(info)||info.userId!==session.user.id)return reply(503,{error:"account-unavailable"},cleared);
+  const expiresAt=Math.min(info.expiresAt,info.serverNow+sessionAge*1000);
+  const sessionValue=await seal(env,{kind:"session",userId:info.userId,sessionEpoch:info.sessionEpoch,expiresAt,accessToken:session.access_token});
+  return reply(200,sessionMetadata({info:{...info,expiresAt},user:session.user}),[cleared,cookie(sessionValue,Math.max(1,Math.floor((expiresAt-info.serverNow)/1000)),sessionCookieName)]);
 }
 
-function provider(env, path, data, token, schema) {
-  const headers = {
-    apikey: env.SUPABASE_PUBLISHABLE_KEY,
-    "Content-Type": "application/json",
-  };
-  if (token) headers.Authorization = "Bearer " + token;
-  if (schema) headers["Content-Profile"] = schema;
-  return fetch(new URL(path, env.SUPABASE_URL), {
-    method: "POST",
-    headers,
-    body: JSON.stringify(data),
-    signal: AbortSignal.timeout(10_000),
-  });
+// Provider credentials remain server-only inside the authenticated encrypted ticket.
+// A legacy UI-only ticket is never accepted as private-data authority.
+function validSessionInfo(info){return info&&typeof info.userId==="string"&&typeof info.sessionEpoch==="string"&&Number.isSafeInteger(info.expiresAt)&&Number.isSafeInteger(info.serverNow)&&info.expiresAt>info.serverNow;}
+function sessionMetadata({info,user}){return{step:"signed-in",user:{id:info.userId,email:user.email},sessionEpoch:info.sessionEpoch,expiresAt:info.expiresAt,serverNow:info.serverNow,remainingMs:info.expiresAt-info.serverNow};}
+async function workspaceRpc(env,name,args,accessToken){
+  if(env.PRODUCT_ACCOUNT_PREFIX&&env.PRODUCT_ACCOUNT_PREFIX!=="adigunoscilloscope")throw Error("Workspace namespace unavailable");
+  const allowed=new Set(["session_info","revoke_product_session","save_project","list_projects","get_project","delete_project","get_profile","save_profile"]);
+  if(!allowed.has(name))throw Error("Workspace operation unavailable");
+  const response=await provider(env,"/rest/v1/rpc/adigunoscilloscope_"+name,args,accessToken);
+  if(!response.ok){const failure=await response.json().catch(()=>null),error=new Error("Workspace operation unavailable");error.code=response.status===429?"PROVIDER_RATE_LIMIT":failure?.code;const retry=response.headers.get("Retry-After");if(retry&&retry.length<=128)error.retryAfter=retry;throw error;}
+  return response.json();
+}
+async function verifiedWorkspaceSession(request,env){
+  const ticket=await open(env,readCookie(request,sessionCookieName));
+  if(ticket?.kind!=="session"||typeof ticket.accessToken!=="string"||!ticket.accessToken||ticket.accessToken.length>4096||!Number.isSafeInteger(ticket.expiresAt)||ticket.expiresAt<=Date.now())return null;
+  const response=await env.PRODUCT_PROVIDER.auth("/auth/v1/user",undefined,ticket.accessToken,"GET");
+  if(response.status===429){const error=new Error("Provider rate limit");error.code="PROVIDER_RATE_LIMIT";const retry=response.headers.get("Retry-After");if(retry&&retry.length<=128)error.retryAfter=retry;throw error;}
+  if(response.status>=500)throw Error("Provider unavailable");if(!response.ok)return null;const user=await response.json();
+  if(!user?.email_confirmed_at||user.is_anonymous||user.id!==ticket.userId)return null;
+  const info=await workspaceRpc(env,"session_info",{},ticket.accessToken);
+  if(!validSessionInfo(info)||info.userId!==ticket.userId||info.sessionEpoch!==ticket.sessionEpoch)return null;
+  info.expiresAt=Math.min(info.expiresAt,ticket.expiresAt);if(info.expiresAt<=info.serverNow)return null;
+  return{info,user,accessToken:ticket.accessToken};
+}
+async function signOutVerified(request,env){
+  const cleared=cookie("",0,sessionCookieName);
+  try{const raw=readCookie(request,sessionCookieName),ticket=await open(env,raw);
+    if(raw&&ticket?.kind!=="session")throw Error("Unknown session cannot confirm remote revocation");
+    if(ticket?.kind==="session"&&(typeof ticket.accessToken!=="string"||!ticket.accessToken))throw Error("Legacy session cannot confirm remote revocation");
+    if(ticket?.kind==="session"&&typeof ticket.accessToken==="string"&&ticket.accessToken){const revoked=await workspaceRpc(env,"revoke_product_session",{},ticket.accessToken);if(typeof revoked!=="boolean")throw Error("Revocation unavailable");}
+    return reply(200,{step:"signed-out",remoteConfirmed:true},cleared);
+  }catch{return reply(503,{error:"remote-sign-out-unconfirmed",localTicketCleared:true},cleared);}
+}
+async function privateOperation(body,request,env){
+  const authority=await verifiedWorkspaceSession(request,env);
+  if(!authority)return reply(401,{error:"product-session-required"},cookie("",0,sessionCookieName));
+  if(body.step==="session")return reply(200,sessionMetadata(authority));
+  // Refusal checks only. Provider-derived authority, never the caller's fields,
+  // still selects the authenticated RPC owner and verified session.
+  if(body.expectedOwnerId!==authority.info.userId||body.expectedSessionEpoch!==authority.info.sessionEpoch)return reply(409,{error:"workspace-authority-changed"});
+  const operations={"save-project":["save_project",{project_id:body.project?.id,project_name:body.project?.name,project_document:body.project,expected_revision:body.expectedRevision??null}],"list-projects":["list_projects",{page_offset:body.pageOffset??0,page_size:body.pageSize??50}],"get-project":["get_project",{project_id:body.projectId}],"delete-project":["delete_project",{project_id:body.projectId,expected_revision:body.expectedRevision??null}],"get-profile":["get_profile",{}],"save-profile":["save_profile",{display_name:body.profile?.displayName,biography:body.profile?.bio,avatar_png:body.profile?.avatarPng??null}]};
+  const operation=operations[body.step];if(!operation)return reply(400,{error:"invalid-request"});
+  try{const value=await workspaceRpc(env,operation[0],operation[1],authority.accessToken);return reply(200,{step:body.step,result:value});}
+  catch(error){if(error?.code==="PROVIDER_RATE_LIMIT")return reply(429,{error:"wait-and-retry"},undefined,error.retryAfter?{"Retry-After":error.retryAfter}:{});return error.code==="40001"?reply(409,{error:"workspace-conflict"}):error.code==="22023"?reply(400,{error:"invalid-native-data"}):error.code==="42501"?reply(401,{error:"product-session-required"}):reply(503,{error:"workspace-unavailable"});}
+}
+
+function provider(env,path,data,token){
+  if(path.startsWith("/rest/v1/rpc/"))return env.PRODUCT_PROVIDER.rpc(path.slice("/rest/v1/rpc/".length),data,token);
+  return env.PRODUCT_PROVIDER.auth(path,data,token);
 }
 
 async function rpc(env, name, data, token) {
   const prefix = env.PRODUCT_ACCOUNT_PREFIX ?? "adigunoscilloscope";
-  if (!["adigunoscilloscope", "adigunoscilloscope_preview"].includes(prefix))
+  if (prefix !== "adigunoscilloscope")
     throw new Error("Invalid account namespace");
   const response = await provider(
     env,
     "/rest/v1/rpc/" + name.replace(/^adigunoscilloscope/, prefix),
-    { ...data, worker_proof: env.ACCOUNT_RPC_PROOF },
+    data,
     token,
-    "public",
   );
   if (!response.ok) throw new Error("Account authorization unavailable");
   const allowed = await response.json();
@@ -260,11 +298,12 @@ async function rpc(env, name, data, token) {
   return allowed;
 }
 
-function reply(status, payload, setCookie) {
+function reply(status, payload, setCookie, extraHeaders={}) {
   const headers = new Headers({
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
   });
+  for(const[name,value]of Object.entries(extraHeaders))headers.set(name,value);
   for (const value of [setCookie].flat().filter(Boolean))
     headers.append("Set-Cookie", value);
   return Response.json(payload, { status, headers });
