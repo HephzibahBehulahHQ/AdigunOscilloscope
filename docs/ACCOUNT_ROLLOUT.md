@@ -25,3 +25,11 @@ Named browser/native-file saving can use actual instrument snapshots, while clou
 ## Pending gates
 
 SQL provider application, updated Edge source deployment/real CORS, actual native client integration, profile/avatar UI, four-locale/mobile controls, interactive owner review and real two-account private-data acceptance are not complete. Existing canonical/cinematic approvals are unchanged and cannot be reused for these new sources.
+
+## Server and native codec implementation prepared
+
+The candidate Edge core now seals only the captured provider access token (never refresh token) inside the existing authenticated opaque product ticket. It returns non-secret verified owner/epoch/deadline metadata, not raw provider credentials. Every private operation checks the real provider Auth user and the product session-info function; transient provider outages retain the opaque ticket, actual provider 429/Retry-After metadata is preserved, changed epochs fail closed, and own-session revocation clears the local ticket even when remote confirmation is unavailable. Existing immutable guest ledger, per-email and product-global throttles remain unchanged. Global 120/minute and per-email 10/minute limits are product-local protections, not an unrestricted tool API.
+
+Private operations are an explicit fixed list mapped to this product's authenticated RPCs. The client cannot choose a provider, schema, RPC or owner UUID. Native/project/profile request bodies are bounded; avatars remain private PNG data. Legacy UI-only tickets cannot unlock private data. No provider refresh, service-role key, global account proxy or cross-product dependency is introduced.
+
+Twenty-one controlled Node protocol/native-codec tests pass, and the isolated PostgreSQL candidate has 85 passing assertions. The native codec retains actual Float64 sample values, cursors and native UUID while recalculating measurements from samples; exported native files whitelist scientific workspace data and exclude account/cloud credentials. Genuine Save As, cancellation, stale writer abort and truthful download fallback are tested. This code is prepared and not yet connected/deployed; hosted CORS, Deno transport, actual native browser integration and real owner acceptance remain pending.
