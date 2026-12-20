@@ -4,8 +4,8 @@
   "scope": "oscilloscope-native-account-source-v1",
   "status": "approved",
   "privateFeaturesEnabled": false,
-  "reviewedCommit": "2069f7380d01c7462bdd4aeea1951b886da6743d",
-  "sourceDigest": "703e47e4bfa251e37e912f096d0fa514aac50b760aad59ac5382156857cb3f41",
+  "reviewedCommit": "837462ad0f01038602cc66bdfe263a3cd54d0130",
+  "sourceDigest": "784d2fd397f15bc92f4df24657c25971699d864daf984ca4238e65cba40ecd45",
   "files": [
     ".github/workflows/backend-source-tests.yml",
     ".github/workflows/local-account-mail.yml",
@@ -117,10 +117,10 @@
     "decision": "approved",
     "product": "AdigunOscilloscope",
     "scope": "oscilloscope-native-account-source-v1",
-    "reviewedCommit": "2069f7380d01c7462bdd4aeea1951b886da6743d",
-    "sourceDigest": "703e47e4bfa251e37e912f096d0fa514aac50b760aad59ac5382156857cb3f41",
-    "decidedAt": "2026-12-20T23:31:20.691Z",
-    "reference": "https://github.com/HephzibahBehulahHQ/AdigunOscilloscope/actions/runs/50694357501"
+    "reviewedCommit": "837462ad0f01038602cc66bdfe263a3cd54d0130",
+    "sourceDigest": "784d2fd397f15bc92f4df24657c25971699d864daf984ca4238e65cba40ecd45",
+    "decidedAt": "2026-12-20T23:39:33.082Z",
+    "reference": "https://github.com/HephzibahBehulahHQ/AdigunOscilloscope/pull/19"
   },
   "limits": [
     "Source only. Cloud and profile features remain disabled. All exact revision checks required.",
