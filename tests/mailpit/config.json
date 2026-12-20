@@ -1,0 +1,44 @@
+{
+  "project_id": "adigunoscilloscope-mailpit-ci",
+  "api": {
+    "enabled": true,
+    "port": 54321
+  },
+  "db": {
+    "port": 54322,
+    "major_version": 17,
+    "seed": {
+      "enabled": false
+    }
+  },
+  "local_smtp": {
+    "enabled": true,
+    "port": 54324
+  },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://127.0.0.1:4573",
+    "rate_limit": {
+      "email_sent": 30
+    },
+    "email": {
+      "enabled": true,
+      "enable_confirmations": true,
+      "max_frequency": "1s",
+      "template": {
+        "confirmation": {
+          "subject": "Test confirmation",
+          "content_path": "./supabase/otp.html"
+        },
+        "magic_link": {
+          "subject": "Test sign in",
+          "content_path": "./supabase/otp.html"
+        },
+        "recovery": {
+          "subject": "Test recovery",
+          "content_path": "./supabase/otp.html"
+        }
+      }
+    }
+  }
+}
