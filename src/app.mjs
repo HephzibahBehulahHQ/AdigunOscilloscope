@@ -1,4 +1,4 @@
-import {initAccountUI} from './account-ui.mjs?v=c74cb749d6c359f5';
+import {initAccountUI} from './account-ui.mjs?v=3c3e78489e676a03';
 import {restoreNativeRecord} from './native-project.mjs?v=0569ae11bb264684';
 import {initInterface} from './interface.mjs?v=3e8ce2c0e39d155a';
 import {capture, csv} from './signal.mjs?v=74673e01e5daec6f';

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "product": "AdigunOscilloscope",
+  "scope": "oscilloscope-native-account-source-v1",
+  "status": "inactive",
+  "privateFeaturesEnabled": false,
+  "reviewedCommit": null,
+  "sourceDigest": null,
+  "files": [],
+  "acceptedPendingGates": [
+    "backend-ownership",
+    "cinematic-clean",
+    "educational-product-truth",
+    "four-languages-themes",
+    "free-services",
+    "functional-controls",
+    "interactive-owner-review",
+    "licensed-media",
+    "native-learning",
+    "native-studio-data",
+    "privacy-auth",
+    "responsive-accessibility-motion",
+    "standalone-files-build"
+  ],
+  "rootDecision": null,
+  "limits": [
+    "Unsigned inactive proposal; no root approval asserted.",
+    "Hosted real-account/privacy acceptance remains pending.",
+    "Original publisher and all required checks remain mandatory."
+  ]
+}

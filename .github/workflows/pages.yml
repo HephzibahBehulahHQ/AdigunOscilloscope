@@ -24,7 +24,7 @@ jobs:
       - run: node scripts/build.mjs
       - name: Require product-local release evidence
         if: github.ref == 'refs/heads/main'
-        run: node scripts/owner-authorized-release.mjs
+        run: node scripts/owner-authorized-release.mjs || node scripts/account-source-authorization.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

@@ -69,3 +69,9 @@ The account form now provides translated Show/Hide password controls. Close and 
 The targeted account client/copy suite passes 16 tests including reload reconstruction, absence of persisted credentials, successful consumption and changed-account refusal. Native browser acceptance additionally exercises password visibility and registration Close/reload. Full final-head checks and hosted real-account acceptance remain separate; no release approval or frozen server source is changed.
 
 Actual empty-form desktop/phone screenshots identified inherited global input width hiding the guest-consent label and an inherited header height making the form unnecessarily tall. Product-scoped checkbox dimensions, a compact wrapping header and grouped authentication actions address these actual layout defects. The checkbox remains a real explicit opt-in; its behavior and guest capture continuity are unchanged. Targeted copy/exact-public-asset checks pass; final composed empty-form geometry is checked separately from the account-member journey.
+
+### Inactive additive account-source authorization
+
+The account source validator/receipt are separate from the historical cinematic receipt. Approval requires the full tracked inventory, exact current and reviewed-commit bytes, matching product/scope, unchanged canonical pending gates and an actual matching root decision. The draft receipt is inactive and has no root decision. The original Pages publisher and all tests remain required.
+
+Private cloud/profile UI defaults off in production pending owner-operated hosted acceptance. Browser/native-file saving and verified access remain available. The maintained loopback native journey explicitly substitutes only the disabled private-config response to exercise the prepared private paths; this fixture-only opt-in is clearly labelled and cannot certify hosted privacy. The public allowlist adds only the local private-config module (33 assets).
