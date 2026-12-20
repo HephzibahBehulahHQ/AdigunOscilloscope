@@ -12,7 +12,7 @@ as $$
     join adigunoscilloscope_private.verified_sessions s
       on s.user_id = c.uid and s.session_id::text = c.claims->>'session_id'
     join auth.sessions p on p.id = s.session_id and p.user_id = s.user_id
-    join auth.users u on u.id = s.user_id and u.email_confirmed_at is not null
+    join auth.users u on u.id = s.user_id and u.email_confirmed_at is not null and u.is_anonymous is not true
     where c.claims->>'is_anonymous' is distinct from 'true'
       and jsonb_typeof(c.claims->'exp') = 'number'
       and case when c.claims->>'exp' ~ '^[0-9]{1,12}$'
@@ -81,11 +81,14 @@ revoke all on adigunoscilloscope_private.projects,adigunoscilloscope_private.pro
 grant select,insert,update,delete on adigunoscilloscope_private.projects,adigunoscilloscope_private.profiles to service_role;
 
 create function adigunoscilloscope_private.require_workspace_session(worker_proof text)
-returns uuid language plpgsql stable security definer set search_path=''
+returns uuid language plpgsql volatile security definer set search_path=''
 as $$
+declare authority jsonb;
 begin
-  if not adigunoscilloscope_private.worker_is_authorized(worker_proof)
-     or public.adigunoscilloscope_session_info() is null then
+  authority:=public.adigunoscilloscope_session_info();
+  if adigunoscilloscope_private.worker_is_authorized(worker_proof) is not true
+     or authority is null
+     or (authority->>'expiresAt')::numeric<=extract(epoch from clock_timestamp())*1000 then
     raise exception 'Verified product session required' using errcode='42501';
   end if;
   return auth.uid();
@@ -117,8 +120,9 @@ begin
   end if;
   -- Serialize the same owner/native ID without locking another user's project.
   perform pg_advisory_xact_lock(hashtextextended(subject::text||':'||project_id::text,0));
-  select revision into previous from adigunoscilloscope_private.projects where user_id=subject and id=project_id;
-  if found then
+  select revision into previous from adigunoscilloscope_private.projects where user_id=subject and id=project_id for update;
+  subject:=adigunoscilloscope_private.require_workspace_session(worker_proof);
+  if previous is not null then
     if expected_revision is distinct from previous then raise exception 'Cloud project changed; reopen or save a separate copy' using errcode='40001'; end if;
     update adigunoscilloscope_private.projects set name=btrim(project_name),document=project_document,revision=previous+1,updated_at=statement_timestamp()
       where user_id=subject and id=project_id returning * into saved;
@@ -152,13 +156,18 @@ begin
   return result;
 end;
 $$;
-create function public.adigunoscilloscope_delete_project(worker_proof text,project_id uuid)
+create function public.adigunoscilloscope_delete_project(worker_proof text,project_id uuid,expected_revision integer)
 returns boolean language plpgsql volatile security definer set search_path=''
 as $$
-declare subject uuid;
+declare subject uuid; previous integer;
 begin
   subject:=adigunoscilloscope_private.require_workspace_session(worker_proof);
-  delete from adigunoscilloscope_private.projects where user_id=subject and id=project_id;
+  perform pg_advisory_xact_lock(hashtextextended(subject::text||':'||project_id::text,0));
+  select revision into previous from adigunoscilloscope_private.projects where user_id=subject and id=project_id for update;
+  subject:=adigunoscilloscope_private.require_workspace_session(worker_proof);
+  if previous is null then return false; end if;
+  if expected_revision is distinct from previous then raise exception 'Cloud project changed; reopen before deleting' using errcode='40001'; end if;
+  delete from adigunoscilloscope_private.projects where user_id=subject and id=project_id and revision=expected_revision;
   return found;
 end;
 $$;
@@ -187,11 +196,14 @@ begin
     height:=get_byte(image,20)*16777216+get_byte(image,21)*65536+get_byte(image,22)*256+get_byte(image,23);
     if width not between 1 and 256 or height not between 1 and 256 then raise exception 'Avatar exceeds 256 pixels' using errcode='22023'; end if;
   end if;
+  perform pg_advisory_xact_lock(hashtextextended(subject::text||':profile',0));
+  perform 1 from adigunoscilloscope_private.profiles where user_id=subject for update;
+  subject:=adigunoscilloscope_private.require_workspace_session(worker_proof);
   insert into adigunoscilloscope_private.profiles(user_id,display_name,bio,avatar_png) values(subject,btrim(display_name),biography,avatar_png)
     on conflict(user_id) do update set display_name=excluded.display_name,bio=excluded.bio,avatar_png=excluded.avatar_png,updated_at=statement_timestamp();
   return public.adigunoscilloscope_get_profile(worker_proof);
 end;
 $$;
-revoke all on function public.adigunoscilloscope_save_project(text,uuid,text,jsonb,integer),public.adigunoscilloscope_list_projects(text,integer,integer),public.adigunoscilloscope_get_project(text,uuid),public.adigunoscilloscope_delete_project(text,uuid),public.adigunoscilloscope_get_profile(text),public.adigunoscilloscope_save_profile(text,text,text,text) from public,anon,authenticated;
-grant execute on function public.adigunoscilloscope_save_project(text,uuid,text,jsonb,integer),public.adigunoscilloscope_list_projects(text,integer,integer),public.adigunoscilloscope_get_project(text,uuid),public.adigunoscilloscope_delete_project(text,uuid),public.adigunoscilloscope_get_profile(text),public.adigunoscilloscope_save_profile(text,text,text,text) to authenticated;
+revoke all on function public.adigunoscilloscope_save_project(text,uuid,text,jsonb,integer),public.adigunoscilloscope_list_projects(text,integer,integer),public.adigunoscilloscope_get_project(text,uuid),public.adigunoscilloscope_delete_project(text,uuid,integer),public.adigunoscilloscope_get_profile(text),public.adigunoscilloscope_save_profile(text,text,text,text) from public,anon,authenticated;
+grant execute on function public.adigunoscilloscope_save_project(text,uuid,text,jsonb,integer),public.adigunoscilloscope_list_projects(text,integer,integer),public.adigunoscilloscope_get_project(text,uuid),public.adigunoscilloscope_delete_project(text,uuid,integer),public.adigunoscilloscope_get_profile(text),public.adigunoscilloscope_save_profile(text,text,text,text) to authenticated;
 commit;
