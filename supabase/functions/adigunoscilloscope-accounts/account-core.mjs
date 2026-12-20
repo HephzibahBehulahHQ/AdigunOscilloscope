@@ -26,7 +26,7 @@ async function handleRequest(request, env, origin) {
     !env.SUPABASE_PUBLISHABLE_KEY ||
     !env.ACCOUNT_SECRET ||
     !env.ACCOUNT_RPC_PROOF ||
-    !env.ACCOUNT_LIMITER
+    !env.ACCOUNT_LIMITER || !env.PRODUCT_PROVIDER
   ) {
     return reply(503, { error: "account-unavailable" });
   }
@@ -223,7 +223,7 @@ async function verify(body, request, env, origin) {
     );
   if (registration) return reply(200, { step: "registered" }, cleared);
   if (recovery) return reply(200, { step: "password-reset" }, cleared);
-  const info=await workspaceRpc(env,"session_info",{},session.access_token,false);
+  const info=await workspaceRpc(env,"session_info",{},session.access_token);
   if(!validSessionInfo(info)||info.userId!==session.user.id)return reply(503,{error:"account-unavailable"},cleared);
   const expiresAt=Math.min(info.expiresAt,info.serverNow+sessionAge*1000);
   const sessionValue=await seal(env,{kind:"session",userId:info.userId,sessionEpoch:info.sessionEpoch,expiresAt,accessToken:session.access_token});
@@ -234,22 +234,22 @@ async function verify(body, request, env, origin) {
 // A legacy UI-only ticket is never accepted as private-data authority.
 function validSessionInfo(info){return info&&typeof info.userId==="string"&&typeof info.sessionEpoch==="string"&&Number.isSafeInteger(info.expiresAt)&&Number.isSafeInteger(info.serverNow)&&info.expiresAt>info.serverNow;}
 function sessionMetadata({info,user}){return{step:"signed-in",user:{id:info.userId,email:user.email},sessionEpoch:info.sessionEpoch,expiresAt:info.expiresAt,serverNow:info.serverNow,remainingMs:info.expiresAt-info.serverNow};}
-async function workspaceRpc(env,name,args,accessToken,withProof=true){
+async function workspaceRpc(env,name,args,accessToken){
   if(env.PRODUCT_ACCOUNT_PREFIX&&env.PRODUCT_ACCOUNT_PREFIX!=="adigunoscilloscope")throw Error("Workspace namespace unavailable");
   const allowed=new Set(["session_info","revoke_product_session","save_project","list_projects","get_project","delete_project","get_profile","save_profile"]);
   if(!allowed.has(name))throw Error("Workspace operation unavailable");
-  const response=await provider(env,"/rest/v1/rpc/adigunoscilloscope_"+name,withProof?{...args,worker_proof:env.ACCOUNT_RPC_PROOF}:args,accessToken,"public");
+  const response=await provider(env,"/rest/v1/rpc/adigunoscilloscope_"+name,args,accessToken);
   if(!response.ok){const failure=await response.json().catch(()=>null),error=new Error("Workspace operation unavailable");error.code=response.status===429?"PROVIDER_RATE_LIMIT":failure?.code;const retry=response.headers.get("Retry-After");if(retry&&retry.length<=128)error.retryAfter=retry;throw error;}
   return response.json();
 }
 async function verifiedWorkspaceSession(request,env){
   const ticket=await open(env,readCookie(request,sessionCookieName));
   if(ticket?.kind!=="session"||typeof ticket.accessToken!=="string"||!ticket.accessToken||ticket.accessToken.length>4096||!Number.isSafeInteger(ticket.expiresAt)||ticket.expiresAt<=Date.now())return null;
-  const response=await fetch(new URL("/auth/v1/user",env.SUPABASE_URL),{method:"GET",headers:{apikey:env.SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+ticket.accessToken},redirect:"error",signal:AbortSignal.timeout(10000)});
+  const response=await env.PRODUCT_PROVIDER.auth("/auth/v1/user",undefined,ticket.accessToken,"GET");
   if(response.status===429){const error=new Error("Provider rate limit");error.code="PROVIDER_RATE_LIMIT";const retry=response.headers.get("Retry-After");if(retry&&retry.length<=128)error.retryAfter=retry;throw error;}
   if(response.status>=500)throw Error("Provider unavailable");if(!response.ok)return null;const user=await response.json();
   if(!user?.email_confirmed_at||user.is_anonymous||user.id!==ticket.userId)return null;
-  const info=await workspaceRpc(env,"session_info",{},ticket.accessToken,false);
+  const info=await workspaceRpc(env,"session_info",{},ticket.accessToken);
   if(!validSessionInfo(info)||info.userId!==ticket.userId||info.sessionEpoch!==ticket.sessionEpoch)return null;
   info.expiresAt=Math.min(info.expiresAt,ticket.expiresAt);if(info.expiresAt<=info.serverNow)return null;
   return{info,user,accessToken:ticket.accessToken};
@@ -259,7 +259,7 @@ async function signOutVerified(request,env){
   try{const raw=readCookie(request,sessionCookieName),ticket=await open(env,raw);
     if(raw&&ticket?.kind!=="session")throw Error("Unknown session cannot confirm remote revocation");
     if(ticket?.kind==="session"&&(typeof ticket.accessToken!=="string"||!ticket.accessToken))throw Error("Legacy session cannot confirm remote revocation");
-    if(ticket?.kind==="session"&&typeof ticket.accessToken==="string"&&ticket.accessToken){const revoked=await workspaceRpc(env,"revoke_product_session",{},ticket.accessToken,false);if(typeof revoked!=="boolean")throw Error("Revocation unavailable");}
+    if(ticket?.kind==="session"&&typeof ticket.accessToken==="string"&&ticket.accessToken){const revoked=await workspaceRpc(env,"revoke_product_session",{},ticket.accessToken);if(typeof revoked!=="boolean")throw Error("Revocation unavailable");}
     return reply(200,{step:"signed-out",remoteConfirmed:true},cleared);
   }catch{return reply(503,{error:"remote-sign-out-unconfirmed",localTicketCleared:true},cleared);}
 }
@@ -276,32 +276,20 @@ async function privateOperation(body,request,env){
   catch(error){if(error?.code==="PROVIDER_RATE_LIMIT")return reply(429,{error:"wait-and-retry"},undefined,error.retryAfter?{"Retry-After":error.retryAfter}:{});return error.code==="40001"?reply(409,{error:"workspace-conflict"}):error.code==="22023"?reply(400,{error:"invalid-native-data"}):error.code==="42501"?reply(401,{error:"product-session-required"}):reply(503,{error:"workspace-unavailable"});}
 }
 
-function provider(env, path, data, token, schema) {
-  const headers = {
-    apikey: env.SUPABASE_PUBLISHABLE_KEY,
-    "Content-Type": "application/json",
-  };
-  if (token) headers.Authorization = "Bearer " + token;
-  if (schema) headers["Content-Profile"] = schema;
-  return fetch(new URL(path, env.SUPABASE_URL), {
-    method: "POST",
-    redirect: "error",
-    headers,
-    body: JSON.stringify(data),
-    signal: AbortSignal.timeout(10_000),
-  });
+function provider(env,path,data,token){
+  if(path.startsWith("/rest/v1/rpc/"))return env.PRODUCT_PROVIDER.rpc(path.slice("/rest/v1/rpc/".length),data,token);
+  return env.PRODUCT_PROVIDER.auth(path,data,token);
 }
 
 async function rpc(env, name, data, token) {
   const prefix = env.PRODUCT_ACCOUNT_PREFIX ?? "adigunoscilloscope";
-  if (!["adigunoscilloscope", "adigunoscilloscope_preview"].includes(prefix))
+  if (prefix !== "adigunoscilloscope")
     throw new Error("Invalid account namespace");
   const response = await provider(
     env,
     "/rest/v1/rpc/" + name.replace(/^adigunoscilloscope/, prefix),
-    { ...data, worker_proof: env.ACCOUNT_RPC_PROOF },
+    data,
     token,
-    "public",
   );
   if (!response.ok) throw new Error("Account authorization unavailable");
   const allowed = await response.json();
