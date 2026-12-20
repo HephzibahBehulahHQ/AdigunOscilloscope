@@ -267,6 +267,9 @@ async function privateOperation(body,request,env){
   const authority=await verifiedWorkspaceSession(request,env);
   if(!authority)return reply(401,{error:"product-session-required"},cookie("",0,sessionCookieName));
   if(body.step==="session")return reply(200,sessionMetadata(authority));
+  // Refusal checks only. Provider-derived authority, never the caller's fields,
+  // still selects the authenticated RPC owner and verified session.
+  if(body.expectedOwnerId!==authority.info.userId||body.expectedSessionEpoch!==authority.info.sessionEpoch)return reply(409,{error:"workspace-authority-changed"});
   const operations={"save-project":["save_project",{project_id:body.project?.id,project_name:body.project?.name,project_document:body.project,expected_revision:body.expectedRevision??null}],"list-projects":["list_projects",{page_offset:body.pageOffset??0,page_size:body.pageSize??50}],"get-project":["get_project",{project_id:body.projectId}],"delete-project":["delete_project",{project_id:body.projectId,expected_revision:body.expectedRevision??null}],"get-profile":["get_profile",{}],"save-profile":["save_profile",{display_name:body.profile?.displayName,biography:body.profile?.bio,avatar_png:body.profile?.avatarPng??null}]};
   const operation=operations[body.step];if(!operation)return reply(400,{error:"invalid-request"});
   try{const value=await workspaceRpc(env,operation[0],operation[1],authority.accessToken);return reply(200,{step:body.step,result:value});}

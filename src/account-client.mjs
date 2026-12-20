@@ -46,7 +46,7 @@ export class ProductAccountClient{
    this.activate({...data,expiresAt:data.expiresAt,serverNow:data.serverNow},started,'guest');return this.state;
   }catch(error){if(version===this.interactiveVersion&&!this.closed)this.invalidate('locked',error.message);throw error;}
  }
- cancelChallenge(){this.interactiveVersion++;this.challenge=null;for(const controller of this.requests)controller.abort();this.requests.clear();}
+ cancelChallenge({keep=false}={}){this.interactiveVersion++;if(!keep)this.challenge=null;for(const controller of this.requests)controller.abort();this.requests.clear();}
  async begin(mode,email,password){this.cancelChallenge();const version=this.interactiveVersion;const data=await this.request({step:'begin',mode,email,password},{});if(version!==this.interactiveVersion||this.closed)throw Error('stale-request');if(data.step!=='verify'||!opaque(data.ticketUpdates?.challenge))throw Error('invalid-challenge');this.challenge=data.ticketUpdates.challenge;return data;}
  async verify(code){if(!this.challenge)throw Error('email-code-request-required');const version=this.interactiveVersion,challenge=this.challenge,started=this.now(),data=await this.request({step:'verify',code},{challenge});if(version!==this.interactiveVersion||this.closed)throw Error('stale-request');
   this.challenge=null;if(['registered','password-reset'].includes(data.step))return data;
@@ -55,11 +55,12 @@ export class ProductAccountClient{
   if(!this.write(authRecordKey,record)){await this.transport({step:'sign-out'},{session:data.ticketUpdates.session}).catch(()=>{});throw Error('storage-unavailable');}
   try{this.activate(data,started,'member',record)}catch(error){if(this.read(authRecordKey)===record)this.write(authRecordKey,'0');throw error}return data;
  }
- async privateRequest(step,fields={}){const record=this.authRecord(),valid=this.capture();if(this.state.status!=='member'||!record||record.ownerId!==this.state.user?.id||record.sessionEpoch!==this.state.sessionEpoch||!valid())throw Error('product-session-required');
-  try{const data=await this.request({...fields,step},{session:record.ticket});if(!valid())throw Error('stale-request');if(data.step!==step||!Object.hasOwn(data,'result'))throw Error('invalid-workspace-response');return data.result;
+ privateContext(){if(this.state.status!=='member')throw Error('product-session-required');return Object.freeze({ownerId:this.state.user.id,sessionEpoch:this.state.sessionEpoch,isCurrent:this.capture()})}
+ async privateRequest(step,fields={},context){const record=this.authRecord(),valid=()=>context?.isCurrent?.()===true&&context.ownerId===this.state.user?.id&&context.sessionEpoch===this.state.sessionEpoch;if(this.state.status!=='member'||!record||record.ownerId!==this.state.user?.id||record.sessionEpoch!==this.state.sessionEpoch||!valid())throw Error('product-session-required');
+  try{const data=await this.request({...fields,step,expectedOwnerId:context.ownerId,expectedSessionEpoch:context.sessionEpoch},{session:record.ticket});if(!valid())throw Error('stale-request');if(data.step!==step||!Object.hasOwn(data,'result'))throw Error('invalid-workspace-response');return data.result;
   }catch(error){if(valid()&&error.status===401){this.write(authRecordKey,'0');this.invalidate('locked','product-session-required')}throw error;}
  }
- async signOut(){const record=this.authRecord();this.interactiveVersion++;this.challenge=null;const durable=this.write(authRecordKey,'0');this.invalidate('locked',durable?'signed-out':'local-denial-unconfirmed');if(!record)return{step:'signed-out',remoteConfirmed:false,durable};const data=await this.transport({step:'sign-out'},{session:record.ticket});return{...data,durable};}
+ async signOut(){const record=this.authRecord();if(this.state.status==='member'&&(!record||record.raw!==this.state.raw||record.ownerId!==this.state.user.id||record.sessionEpoch!==this.state.sessionEpoch)){this.invalidate('checking','authority-changed');throw Error('stale-request')}this.interactiveVersion++;this.challenge=null;const durable=this.write(authRecordKey,'0');this.invalidate('locked',durable?'signed-out':'local-denial-unconfirmed');if(!record)return{step:'signed-out',remoteConfirmed:false,durable};const data=await this.transport({step:'sign-out'},{session:record.ticket});return{...data,durable};}
  suspend(){if(this.state.status==='member'||this.state.status==='checking'&&this.authRecord()){this.interactiveVersion++;this.invalidate('checking','background');return true}return false}
  peerChanged(){this.cancelChallenge();return this.restore()}
  dispose(){this.closed=true;this.cancelChallenge();this.cancelTimer(this.timer);this.requests.forEach(c=>c.abort());this.requests.clear();}

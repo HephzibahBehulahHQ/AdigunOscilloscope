@@ -3,7 +3,7 @@ export const PRODUCT_ORIGIN = 'https://adigunoscilloscope.hephzibahbehulah.com';
 const SLUG = 'adigunoscilloscope-accounts';
 const COOKIE_PREFIX = '__Host-adigunoscilloscope-';
 const TICKETS = Object.freeze({challenge:'account', trial:'trial', session:'session'});
-const FIELDS = new Set(['step','mode','email','password','code','allowStart','installationId','tickets','project','projectId','expectedRevision','pageOffset','pageSize','profile']);
+const FIELDS = new Set(['step','mode','email','password','code','allowStart','installationId','tickets','project','projectId','expectedRevision','pageOffset','pageSize','profile','expectedOwnerId','expectedSessionEpoch']);
 const SEALED = /^[0-9a-f]{24}\.(?:[0-9a-f]{2}){17,8192}$/;
 const MAX = 1114112;
 async function readJSON(request) {
