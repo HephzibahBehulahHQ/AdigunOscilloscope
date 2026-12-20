@@ -3,7 +3,7 @@ import {createProductHandler} from '../../supabase/functions/adigunoscilloscope-
 import {PRODUCT_ORIGIN} from '../../supabase/functions/adigunoscilloscope-accounts/edge-transport.mjs';
 const PINNED='https://fqcbfnktdvqojyezxeis.supabase.co',proof='b'.repeat(72),uuid=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
 const check=(condition,message)=>{if(!condition)throw Error('Entrypoint integration: '+message)};
-export function providerHttpFixture(){
+export function providerHttpFixture({accessTokenPadding=0}={}){
  const users={A:{id:uuid(1),email:'a@example.test',email_confirmed_at:'2026-01-01'},B:{id:uuid(2),email:'b@example.test',email_confirmed_at:'2026-01-01'}};
  const state={otp:0,sequence:0,rateDenied:false,authStatus:0,calls:[],members:new Map(),sessions:new Map(),projects:new Map(),profiles:new Map(),leases:new Map()};
  async function handle(request){
@@ -11,7 +11,7 @@ export function providerHttpFixture(){
   check(request.headers.get('apikey')==='fixture-public','exact public provider key');state.calls.push({method:request.method,path});
   const token=request.headers.get('Authorization')?.replace(/^Bearer /,''),session=state.sessions.get(token);
   if(path==='/auth/v1/otp'){check(request.method==='POST'&&!request.headers.has('Content-Profile'),'native Auth POST, no PostgREST header');check(url.searchParams.get('redirect_to')===PRODUCT_ORIGIN,'fixed product email redirect');check(Object.values(users).some(user=>user.email===body.email),'only fixture mail identity');state.otp++;return Response.json({});}
-  if(path==='/auth/v1/verify'){check(request.method==='POST'&&body.type==='email','actual email OTP verification route');const user=Object.values(users).find(user=>user.email===body.email);check(user&&body.token==='123456','fixture code only');const epoch=uuid(10+(++state.sequence)),access='fixture-provider-access-'+state.sequence;state.sessions.set(access,{user,epoch,verified:false,revoked:false});return Response.json({access_token:access,refresh_token:'never-return-fixture-refresh',user});}
+  if(path==='/auth/v1/verify'){check(request.method==='POST'&&body.type==='email','actual email OTP verification route');const user=Object.values(users).find(user=>user.email===body.email);check(user&&body.token==='123456','fixture code only');const epoch=uuid(10+(++state.sequence)),access='fixture-provider-access-'+state.sequence+'p'.repeat(accessTokenPadding);state.sessions.set(access,{user,epoch,verified:false,revoked:false});return Response.json({access_token:access,refresh_token:'never-return-fixture-refresh',user});}
   if(path==='/auth/v1/user'){check(request.method==='GET'&&session,'captured authenticated user GET');if(state.authStatus)return Response.json({error:'fixture-provider-outage'},{status:state.authStatus,headers:{'Retry-After':'23'}});return Response.json(session.user);}
   check(path.startsWith('/rest/v1/rpc/adigunoscilloscope_'),'product-only RPC route');check(request.method==='POST'&&request.headers.get('Content-Profile')==='public','exact public RPC transport');const name=path.split('/').at(-1);
   if(!['adigunoscilloscope_session_info','adigunoscilloscope_revoke_product_session'].includes(name))check(body.worker_proof===proof,'server-owned worker proof on every required RPC');else check(!Object.hasOwn(body,'worker_proof'),'no unsupported lifecycle RPC parameter');

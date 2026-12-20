@@ -356,7 +356,7 @@ async function seal(env, data) {
 }
 
 async function open(env, value) {
-  if (!value || !/^[0-9a-f]{24}\.(?:[0-9a-f]{2}){17,1024}$/.test(value))
+  if (!value || !/^[0-9a-f]{24}\.(?:[0-9a-f]{2}){17,8192}$/.test(value))
     return null;
   try {
     const [iv, ciphertext] = value.split(".");

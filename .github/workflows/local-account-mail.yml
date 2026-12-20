@@ -21,6 +21,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Validate unchanged native and account contracts with provider-sized sessions
+        run: node --test tests/*.test.mjs
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed
+        with:
+          deno-version: v2.9.9
+      - name: Verify native Deno transport on loopback only
+        run: deno test --allow-net=127.0.0.1 tests/product-account-deno-transport.test.ts
       - name: Install pinned disposable provider CLI
         run: npm install --prefix "$RUNNER_TEMP/local-cli" --no-fund --no-audit supabase@3.7.0
       - name: Verify local test boundaries
