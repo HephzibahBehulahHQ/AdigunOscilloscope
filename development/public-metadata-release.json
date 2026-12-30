@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "kind": "oscilloscope-public-metadata-release-2026-12-30",
+  "product": "AdigunOscilloscope",
+  "repository": "HephzibahBehulahHQ/AdigunOscilloscope",
+  "authorization": "owner-requested-public-search-chrome-install-2026-12-30",
+  "scope": "public-homepage-search-and-chrome-pwa",
+  "ownerInstruction": "finish all",
+  "baseCommit": "cd0bff941af8ab48ab4cba9cbabc7c04fdb81ee8",
+  "sourceHead": "cd0bff941af8ab48ab4cba9cbabc7c04fdb81ee8",
+  "sourceFiles": [
+    "app-icon-192.png",
+    "app-icon-512.png",
+    "index.html",
+    "manifest.webmanifest",
+    "robots.txt",
+    "scripts/build.mjs",
+    "sitemap.xml"
+  ],
+  "sourceBlobs": {
+    "app-icon-192.png": "6fac250eabe10301ed2c073cab59cb07fe4d8eb6",
+    "app-icon-512.png": "ec603adafd15d35f515ab2e67c4516dba2508e44",
+    "index.html": "f3402bbe3ecfdf10c9da9873683712224a1a7726",
+    "manifest.webmanifest": "092f3b4bbb3c3f8a632d6ee36b9d64ff2a08075a",
+    "robots.txt": "56c9006ac363ece7cc67c690a80b77ee7b7c0e54",
+    "scripts/build.mjs": "858a6f59b5ee3df3da0970a2c92cd6868de14f4b",
+    "sitemap.xml": "effe07cebe189e9efdd9062e7ad556fdfb5c1637"
+  },
+  "changedPaths": [
+    "development/public-metadata-release.json",
+    "scripts/owner-authorized-release.mjs",
+    "scripts/public-metadata-release.mjs",
+    "tests/public-metadata-release.test.mjs"
+  ],
+  "canonicalReleaseGatePassed": false,
+  "pendingCanonicalGates": [
+    "backend-ownership",
+    "cinematic-clean",
+    "educational-product-truth",
+    "four-languages-themes",
+    "free-services",
+    "functional-controls",
+    "interactive-owner-review",
+    "licensed-media",
+    "native-learning",
+    "native-studio-data",
+    "privacy-auth",
+    "responsive-accessibility-motion",
+    "standalone-files-build"
+  ],
+  "allOriginalRequiredCIStillRequired": true
+}
