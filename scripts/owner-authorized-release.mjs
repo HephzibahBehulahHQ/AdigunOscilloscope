@@ -9,7 +9,7 @@ export function inspectOwnerAuthorizedRelease(record,gate,{root=process.cwd()}={
  const result=inspectReleaseGate(gate,{root});const pending=[...result.pending].sort();let ownerValid=false;
  try{
   if(!Array.isArray(record.files)||!record.files.length||new Set(record.files).size!==record.files.length)throw Error('Missing/duplicate exact-source paths');
-  const hash=createHash('sha256');for(const path of record.files){if(typeof path!=='string'||isAbsolute(path)||path.split(/[\\/]/).includes('..'))throw Error('Nonlocal path');const target=realpathSync(resolve(root,path)),rel=relative(realpathSync(root),target);if(isAbsolute(rel)||rel.startsWith('..')||!statSync(target).isFile())throw Error('Nonlocal file');hash.update(path+'\\0');hash.update(readFileSync(target));}
+  const hash=createHash('sha256');for(const path of record.files){if(typeof path!=='string'||isAbsolute(path)||path.split(/[\\/]/).includes('..'))throw Error('Nonlocal path');const target=realpathSync(resolve(root,path)),rel=relative(realpathSync(root),target);if(isAbsolute(rel)||rel.startsWith('..')||!statSync(target).isFile())throw Error('Nonlocal file');hash.update(path+'\0');hash.update(readFileSync(target));}
   ownerValid=result.errors.length===0&&record.product==='AdigunOscilloscope'&&gate.product==='AdigunOscilloscope'&&record.authorization==='explicit-owner-approved-preview-release-2026-12-17'&&record.sourceDigest===hash.digest('hex')&&JSON.stringify(pending)===JSON.stringify([...record.acceptedPendingGates].sort());
  }catch{ownerValid=false;}
  let publicMetadataValid=false;
