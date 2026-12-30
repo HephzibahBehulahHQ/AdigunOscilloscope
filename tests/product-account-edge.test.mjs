@@ -58,7 +58,7 @@ test('native product password plus email verification issues a real session; it 
     if(new URL(url).pathname==='/auth/v1/otp'){sends++;return Response.json({});}
     if(new URL(url).pathname==='/auth/v1/verify')return Response.json({access_token:'synthetic-provider-access',refresh_token:'synthetic-refresh',user:{id:'synthetic-user',email:'synthetic@example.test',email_confirmed_at:'2026-01-01'}});
     if(new URL(url).pathname==='/auth/v1/user')return Response.json({id:'synthetic-user',email:'synthetic@example.test',email_confirmed_at:'2026-01-01'});
-    if(new URL(url).pathname.endsWith('_session_info')){assert.equal(init.headers.Authorization,'Bearer synthetic-provider-access');assert.deepEqual(payload,{});return Response.json({userId:'synthetic-user',sessionEpoch:'synthetic-provider-session',serverNow:Date.now(),expiresAt:Date.now()+3600000})}
+    if(new URL(url).pathname.endsWith('_session_info')){assert.equal(init.headers.Authorization,'Bearer synthetic-provider-access');assert.deepEqual(payload,{});const serverNow=Date.now();return Response.json({userId:'synthetic-user',sessionEpoch:'synthetic-provider-session',serverNow,expiresAt:serverNow+3600000})}
     if(new URL(url).pathname.endsWith('_revoke_product_session')){assert.equal(init.headers.Authorization,'Bearer synthetic-provider-access');assert.deepEqual(payload,{});return Response.json(true)}
     assert.equal(new URL(url).hostname,'fqcbfnktdvqojyezxeis.supabase.co');assert.ok(new URL(url).pathname.startsWith('/rest/v1/rpc/adigunoscilloscope_'));assert.equal(payload.worker_proof,'b'.repeat(72));checks++;return Response.json(true);
   });
@@ -96,3 +96,4 @@ test('unavailable Deno-compatible getSetCookie response contract fails closed wi
   const result=await handler(new Request(endpoint,{method:'POST',headers:{Origin:PRODUCT_ORIGIN,'Content-Type':'application/json'},body:JSON.stringify({step:'guest'})}));
   assert.equal(result.status,503);assert.deepEqual(await result.json(),{error:'account-unavailable'});
 });
+
