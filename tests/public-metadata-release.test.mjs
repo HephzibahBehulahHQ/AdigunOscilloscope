@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -41,7 +41,7 @@ test("exact public metadata source is allowed without passing canonical gates", 
     for (const path of publicMetadataEvidencePaths) write(path, path === publicMetadataRecordPath ? JSON.stringify(record) : "scope evidence\n");
     git(["add", "-A"]);
     git(["commit", "-qm", "bind exact public metadata source"]);
-    const gate = JSON.parse((await import("node:fs")).readFileSync(resolve(root, "development/release-gate.json"), "utf8"));
+    const gate = JSON.parse(readFileSync(resolve(root, "development/release-gate.json"), "utf8"));
     const result = inspectPublicMetadataRelease(record, gate, { root, lineage });
     assert.equal(result.scopedPublicMetadataAllowed, true);
     assert.equal(result.canonicalReleaseGatePassed, false);
